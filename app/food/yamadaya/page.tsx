@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description: "香川県高松市牟礼町の「うどん本陣 山田家 讃岐本店」。屋敷と庭園、讃岐うどんのメニュー、営業時間、駐車場、予約・アクセス情報を紹介します。",
   openGraph: {
     title: "うどん本陣 山田家 讃岐本店 | THE LAST FRONTIER SHIKOKU",
-    description: "屋敷と庭園で味わう讃岐うどん。訪問前に知りたい店舗情報をまとめました。",
+    description: "屋敷と庭園で味わう讃岐うどん。訪問前に知りたい店舗情報をまとめました。"
   }
 };
 
@@ -29,7 +29,7 @@ export default function YamadayaArticle() {
       </section>
 
       <div className="section-wrap restaurant-article-body" id="restaurant-guide">
-        <div className="restaurant-image-note">{restaurant.imageNote}</div>
+        <p className="restaurant-image-note">{restaurant.imageNote} <span>{restaurant.imageCredit}</span> <a href={restaurant.imageSourceUrl} target="_blank" rel="noreferrer">PHOTO SOURCE ↗</a></p>
         <div className="restaurant-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/food">FOOD</Link><span>/</span><span>YAMADAYA</span></div>
         <div className="restaurant-status"><span className="status-dot" /><span>OFFICIAL INFORMATION REVIEWED</span><span className="status-divider">·</span><span>EDITORIAL VISIT REVIEW PENDING</span></div>
 
@@ -63,13 +63,15 @@ export default function YamadayaArticle() {
         </section>
 
         <section className="restaurant-section restaurant-space-section">
-          <div className="restaurant-space-image" role="img" aria-label="日本の伝統的な町並みをイメージした写真" />
+          <div className="restaurant-space-image" role="img" aria-label="香川県観光協会フォトライブラリーの栗林公園の写真">
+            <span className="restaurant-space-photo-credit">写真提供：（公社）香川県観光協会「栗林公園」</span>
+          </div>
           <div>
             <div className="section-label">03 — THE SPACE</div>
             <h2>More than a bowl.<br /><em>A place to linger.</em></h2>
             <p>山田家の特徴は、うどんだけではありません。公式案内では、登録有形文化財の屋敷と庭園を開放し、本館・離れ・庭園席など300席以上を備えると紹介されています。</p>
             <p>どの建物・席に案内されるかによって、過ごし方も変わりそうです。庭園席の利用可否や座席の希望については、当日の運営状況を店舗に確認してください。</p>
-            <p className="restaurant-image-note inline">{restaurant.imageNote}</p>
+            <p className="restaurant-image-note inline">写真は香川県の別の庭園「栗林公園」です。山田家の敷地・建物を撮影したものではありません。 <a href="https://www.my-kagawa.jp/photo/10000087" target="_blank" rel="noreferrer">PHOTO SOURCE ↗</a></p>
           </div>
         </section>
 
