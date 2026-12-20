@@ -6,6 +6,7 @@ export default function RestaurantCard({ restaurant }: { restaurant: Restaurant 
     <Link href={"/food/" + restaurant.slug} className="restaurant-card">
       <div className="restaurant-card-image" style={{ backgroundImage: "url('" + restaurant.image + "')" }}>
         <span className="card-area">{restaurant.prefecture}・{restaurant.area}</span>
+        <span className="restaurant-card-image-note">ILLUSTRATIVE IMAGE</span>
       </div>
       <div className="restaurant-card-copy">
         <span className="eyebrow">{restaurant.category} / {restaurant.englishName}</span>

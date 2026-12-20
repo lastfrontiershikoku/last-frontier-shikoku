@@ -27,7 +27,7 @@ export default function Home() {
   <section className="journal-section section-wrap" id="journal">
     <div className="section-heading"><div><div className="section-label">06 — JOURNAL / FIELD NOTES</div><h2>Stories from <em>Shikoku.</em></h2></div><p>Independent reviews.<br/>Local discoveries.</p></div>
     <Link href="/food/yamadaya" className="journal-feature">
-      <div className="journal-feature-image"/>
+      <div className="journal-feature-image"><span>ILLUSTRATIVE IMAGE</span></div>
       <div className="journal-feature-copy"><span className="eyebrow">FOOD FILE 001 / KAGAWA</span><h3>屋敷と庭園で味わう、<br/><em>讃岐うどん。</em></h3><p>高松「うどん本陣 山田家」。歴史ある屋敷と庭園、メニュー、営業時間、訪問前に知りたい情報をまとめたレストランガイド。</p><span className="read-more">READ THE FIELD NOTE <b>↗</b></span></div>
     </Link>
   </section>

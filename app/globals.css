@@ -142,3 +142,6 @@
   .restaurant-map-wrap iframe{height:260px}
   .restaurant-status{font-size:7px;letter-spacing:1px}
 }
+
+.restaurant-card-image-note,.journal-feature-image span{position:absolute;left:13px;bottom:13px;background:rgba(20,43,49,.78);color:white;padding:6px 8px;font-size:7px;letter-spacing:1.2px}
+.journal-feature-image{position:relative}
