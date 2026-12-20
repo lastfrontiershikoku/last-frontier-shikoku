@@ -503,7 +503,7 @@ function makeCafe(input: CafeInput): Restaurant {
     imageCredit: "", imageSourceUrl: "",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(input.name + " " + input.address),
     reservation: "予約条件は店舗の公式案内でご確認ください。",
-    priceGuide: "価格の掲載がないメニューは店頭・公式メニューをご確認ください。季節・改定により変更されます。",
+    priceGuide: input.slug === "umie-takamatsu" ? "公式メニューPDF（2026年1月版）の掲載価格を参考表示しています。価格改定の可能性があるため、最新価格は店舗の公式案内・店頭でご確認ください。" : "価格の掲載がないメニューは店頭・公式メニューをご確認ください。季節・改定により変更されます。",
     lastVerified: "2026-12-20", editorialStatus: "field-review-pending"
   };
 }
