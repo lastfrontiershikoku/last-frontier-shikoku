@@ -101,12 +101,11 @@ export default function YamadayaArticle() {
           <div>
             <div className="section-label">05 — FOLLOW THE STORY</div>
             <h2>More from <em>Yamadaya.</em></h2>
-            <p>最新のお知らせや写真は、店舗の公式サイト・公式Instagramでも確認できます。Instagramの投稿埋め込みは、掲載許可や投稿URLを確認したうえで追加します。</p>
+            <p>最新のお知らせや写真は、店舗の公式サイト・公式Instagramでも確認できます。個別投稿URLを確認できたものは、記事内で直接確認できるように埋め込んでいます。</p>
             <div className="restaurant-social-links">
               <a href={restaurant.officialUrl} target="_blank" rel="noreferrer">OFFICIAL WEBSITE ↗</a>
               <a href={restaurant.instagramUrl} target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
               <a href={restaurant.menuUrl} target="_blank" rel="noreferrer">OFFICIAL MENU ↗</a>
-              {restaurant.instagramUrl && <a href={restaurant.instagramUrl} target="_blank" rel="noreferrer">INSTAGRAM ↗</a>}
             </div>
           </div>
           <InstagramPosts name={restaurant.name} profileUrl={restaurant.instagramUrl || undefined} posts={restaurant.instagramPosts || []} />
