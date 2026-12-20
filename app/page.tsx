@@ -11,7 +11,7 @@ const prefectures = [
   },
   {
     name: "KAGAWA", jp: "香川", desc: "Art islands & the perfect udon",
-    img: "https://www.my-kagawa.jp/en/photo/image/10000087", credit: "香川県観光協会 / 栗林公園", alt: "香川県・栗林公園"
+    img: "https://www.my-kagawa.jp/photo/thumbnail/10000087?v=160e2ef597ed8d086b76bb1557d465c49c9ca3bb", credit: "香川県観光協会 / 栗林公園", alt: "香川県・栗林公園"
   },
   {
     name: "EHIME", jp: "愛媛", desc: "Historic towns & citrus-scented air",

@@ -44,7 +44,7 @@ export const restaurants: Restaurant[] = [
     area: "高松市牟礼町",
     category: "讃岐うどん",
     description: "約800坪の敷地に広がる歴史ある屋敷と庭園で、讃岐うどんを味わえる高松の老舗。食事と建物、庭の景色をあわせて楽しめる一軒です。",
-    image: "https://www.my-kagawa.jp/en/photo/image/10000410",
+    image: "https://www.my-kagawa.jp/photo/thumbnail/10000410?v=2b6d9f023dc9b39c73bb1c935fd772be88ddaa78",
     imageNote: "香川県観光協会の公式写真「釜玉うどん」です。山田家の店舗外観・内観や、同店で撮影された料理写真ではありません。",
     imageCredit: "写真提供：（公社）香川県観光協会",
     imageSourceUrl: "https://www.my-kagawa.jp/photo/10000410",
