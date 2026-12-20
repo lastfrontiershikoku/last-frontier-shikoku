@@ -3,16 +3,24 @@ import {useMemo,useState} from "react";
 import Link from "next/link";
 import OnsenCard from "./OnsenCard";
 import {onsens} from "../data/onsen";
+import type {Onsen} from "../data/onsen";
 
 const prefectures=["すべて","徳島","香川","愛媛","高知"];
 const types=["すべて",...Array.from(new Set(onsens.map(item=>item.onsenType)))];
 const accessTypes=["すべて","日帰り入浴可","宿泊施設・温泉郷中心","足湯あり"];
 
-function matchesAccess(type:string,onsenSlug:string){
+function entryKind(onsen:Onsen){
+ if(onsen.entryKind) return onsen.entryKind;
+ if(["konpira-onsenkyo","shionoe-onsenkyo","ashizuri-onsenkyo","dogo-onsen","nibukawa-onsen"].includes(onsen.slug)) return "温泉郷";
+ return "温泉施設";
+}
+
+function matchesAccess(type:string,onsen:Onsen){
  if(type==="すべて") return true;
- if(type==="日帰り入浴可") return ["iya-onsen","oboke-onsen","dogo-onsen","nibukawa-onsen","teiregi-no-yu","kitagawa-onsen","sansuien-onsen"].includes(onsenSlug);
- if(type==="足湯あり") return onsenSlug==="ashizuri-onsenkyo";
- return ["konpira-onsenkyo","shionoe-onsenkyo","ashizuri-onsenkyo"].includes(onsenSlug);
+ const dayUse=onsen.dayUseAvailable ?? /日帰り入浴可|日帰り入浴施設/.test(onsen.dayUse);
+ if(type==="日帰り入浴可") return dayUse;
+ if(type==="足湯あり") return onsen.footbathAvailable ?? /足湯/.test([onsen.dayUse,onsen.description,...onsen.tags].join(" "));
+ return entryKind(onsen)==="温泉郷" || entryKind(onsen)==="宿泊施設の温泉" || !dayUse;
 }
 
 export default function OnsenDirectory(){
@@ -23,10 +31,10 @@ export default function OnsenDirectory(){
  const filtered=useMemo(()=>{
   const q=query.trim().toLocaleLowerCase("ja-JP");
   return onsens.filter(onsen=>{
-   const text=[onsen.name,onsen.englishName,onsen.prefecture,onsen.area,onsen.onsenType,onsen.subtitle,onsen.description,onsen.springQuality,onsen.bathingStyle,onsen.dayUse,...onsen.highlights,...onsen.tags].join(" ").toLocaleLowerCase("ja-JP");
+   const text=[onsen.name,onsen.englishName,onsen.prefecture,onsen.area,onsen.onsenType,onsen.subtitle,onsen.description,onsen.springQuality,onsen.bathingStyle,onsen.dayUse,onsen.entryKind||"",...onsen.highlights,...onsen.tags].join(" ").toLocaleLowerCase("ja-JP");
    return (prefecture==="すべて"||onsen.prefecture===prefecture)
     &&(type==="すべて"||onsen.onsenType===type)
-    &&matchesAccess(access,onsen.slug)
+    &&matchesAccess(access,onsen)
     &&(!q||text.includes(q));
   });
  },[prefecture,type,access,query]);
