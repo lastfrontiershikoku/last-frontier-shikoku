@@ -2,11 +2,19 @@ export type RestaurantMenuItem = {
   id: string;
   name: string;
   description: string;
-  priceYen: number;
+  priceYen?: number;
   category: string;
 };
 
+export type InstagramPost = { url: string; caption: string };
+export type UdonProfile = { noodle: string; broth: string; tempura: string; sides: string };
+export type VenueType = "restaurant" | "cafe" | "food-experience";
+
 export type Restaurant = {
+  venueType?: VenueType;
+  features?: string[];
+  instagramPosts?: InstagramPost[];
+  udonProfile?: UdonProfile;
   slug: string;
   name: string;
   englishName: string;
@@ -40,7 +48,7 @@ export type Restaurant = {
   editorialStatus: "official-info-reviewed" | "field-review-pending";
 };
 
-export const restaurants: Restaurant[] = [
+const baseRestaurants: Restaurant[] = [
   {
     slug: "yamadaya",
     name: "うどん本陣 山田家 讃岐本店",
@@ -232,7 +240,7 @@ export const restaurants: Restaurant[] = [
     phone: "087-802-5177",
     officialUrl: "https://moriya-symbol.jp/",
     officialInfoUrl: "https://moriya-symbol.jp/about",
-    menuUrl: "https://moriya-symbol.jp/",
+    menuUrl: "https://moriya-symbol.jp/free/menu",
     instagramUrl: "",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=本格手打もり家+高松シンボルタワー店",
     hours: ["昼：11:00〜15:00（L.O. 14:30）", "夜：17:00〜21:00（L.O. 20:30）"],
@@ -481,3 +489,244 @@ export const restaurants: Restaurant[] = [
     editorialStatus: "field-review-pending"
   }
 ];
+
+type CafeInput = Pick<Restaurant,
+  "slug" | "name" | "englishName" | "prefecture" | "area" | "description" | "signatureDishes" |
+  "address" | "phone" | "officialUrl" | "officialInfoUrl" | "menuUrl" | "instagramUrl" |
+  "hours" | "closed" | "parking" | "seats" | "access" | "menu" | "tags"
+> & { features: string[]; instagramPosts?: InstagramPost[] };
+
+function makeCafe(input: CafeInput): Restaurant {
+  return {
+    ...input, venueType: "cafe", category: "カフェ・喫茶", foodGroup: "カフェ・スイーツ",
+    image: "", imageNote: "店舗写真の掲載許諾を確認できていないため、写真は未掲載です。",
+    imageCredit: "", imageSourceUrl: "",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(input.name + " " + input.address),
+    reservation: "予約条件は店舗の公式案内でご確認ください。",
+    priceGuide: input.slug === "umie-takamatsu" ? "公式メニューPDF（2026年1月版）の掲載価格を参考表示しています。価格改定の可能性があるため、最新価格は店舗の公式案内・店頭でご確認ください。" : "価格の掲載がないメニューは店頭・公式メニューをご確認ください。季節・改定により変更されます。",
+    lastVerified: "2026-12-20", editorialStatus: "field-review-pending"
+  };
+}
+
+const cafeRestaurants: Restaurant[] = [
+  makeCafe({
+    slug: "sakurajaya-tokushima", name: "櫻茶屋", englishName: "SAKURAJAYA",
+    prefecture: "徳島", area: "徳島市・北沖洲",
+    description: "徳島市北沖洲のカフェ。週替わりランチや阿波牛カレー、野菜を使ったごはんもの、パスタ、自家焙煎コーヒー、季節の甘味まで、食事と喫茶の両方を楽しめます。",
+    signatureDishes: ["櫻カレー", "八菜丼", "季節のパフェ"],
+    address: "徳島県徳島市北沖洲3-8-61", phone: "088-664-1251",
+    officialUrl: "https://sakurajaya.com/", officialInfoUrl: "https://sakurajaya.com/", menuUrl: "https://sakurajaya.com/", instagramUrl: "",
+    hours: ["11:00〜19:30（L.O. 18:45）", "ランチメニュー：11:30〜14:00"],
+    closed: "木曜日。金曜日は不定休の案内があるため、訪問前に公式情報をご確認ください。",
+    parking: "駐車場の最新条件は店舗へご確認ください。", seats: "公式サイトでご確認ください。",
+    access: "徳島市北沖洲。車でのアクセス・駐車場は公式案内をご確認ください。",
+    menu: [
+      {id:"sakura-weekly-lunch",name:"週替わりランチ",description:"週ごとに内容が変わるランチ。公式案内の提供時間は11:30〜14:00。",category:"ランチ"},
+      {id:"sakura-curry",name:"櫻カレー",description:"阿波牛を使った店のカレー。",category:"カレー"},
+      {id:"sakura-yasai-don",name:"八菜丼",description:"野菜を中心に八種類の具材と温泉卵を合わせた丼。",category:"ごはんもの"},
+      {id:"sakura-pasta",name:"トマトソースパスタ",description:"トマトソースを使ったパスタメニュー。",category:"パスタ"},
+      {id:"sakura-parfait",name:"季節のパフェ",description:"季節の素材を使ったデザート。提供内容は時期により変わります。",category:"スイーツ"},
+      {id:"sakura-coffee",name:"自家焙煎コーヒー",description:"食後や喫茶時間に楽しめるコーヒー。",category:"ドリンク"}
+    ],
+    features:["ランチ","カフェタイム","スイーツ","地元食材","観光途中"],
+    tags:["徳島カフェ","阿波牛カレー","野菜ランチ","自家焙煎","パフェ"]
+  }),
+  makeCafe({
+    slug: "umie-takamatsu", name: "umie", englishName: "UMIE",
+    prefecture: "香川", area: "高松市・北浜",
+    description: "高松港近くの北浜alleyにある海辺のカフェ。倉庫街の雰囲気の中で、コーヒーやジュース、ケーキや焼き菓子を楽しめます。",
+    signatureDishes: ["オリジナルブレンドコーヒー", "チーズケーキ", "瀬戸内スコーン"],
+    address: "香川県高松市北浜町3-2 北浜alley内", phone: "087-811-7455",
+    officialUrl: "https://umie.info/", officialInfoUrl: "https://umie.info/", menuUrl: "https://umie.info/", instagramUrl: "https://www.instagram.com/cafeumie/",
+    hours: ["月・火・木・金・日：11:00〜19:00（L.O. 18:00）", "土：11:00〜21:00（L.O. 20:00）"],
+    closed: "水曜日（祝日・臨時営業は公式案内をご確認ください）。",
+    parking: "専用駐車場なし。北浜alley周辺の有料駐車場をご利用ください。",
+    seats: "約40席（店舗情報掲載値。最新状況は店舗へご確認ください）。",
+    access: "ことでん片原町駅から徒歩圏。高松港・北浜alleyエリア。",
+    menu: [
+      {id:"umie-blend",name:"オリジナルブレンドコーヒー",description:"umieの定番ブレンド。ホット・アイスなどの提供形態があります。",priceYen:550,category:"コーヒー"},
+      {id:"umie-cheesecake",name:"チーズケーキ",description:"コーヒーと合わせやすい定番ケーキ。",priceYen:420,category:"ケーキ"},
+      {id:"umie-chocolate-banana",name:"チョコバナナケーキ",description:"チョコレートとバナナを組み合わせたケーキ。",priceYen:500,category:"ケーキ"},
+      {id:"umie-coffee-jelly",name:"コーヒーゼリー",description:"コーヒーの風味を楽しむ冷たいデザート。",priceYen:680,category:"スイーツ"},
+      {id:"umie-scone",name:"瀬戸内スコーン",description:"瀬戸内の素材を取り入れたスコーン。",priceYen:350,category:"焼き菓子"},
+      {id:"umie-tofu-donut",name:"豆腐ドーナツ",description:"豆腐を使った小ぶりのドーナツ。",priceYen:180,category:"焼き菓子"}
+    ],
+    features:["カフェタイム","スイーツ","観光途中","海辺・港","テイクアウト"],
+    tags:["高松カフェ","北浜alley","港町","コーヒー","ケーキ","焼き菓子"]
+  }),
+  makeCafe({
+    slug: "wakakusa-coffee", name: "わかくさ珈琲", englishName: "WAKAKUSA COFFEE",
+    prefecture: "愛媛", area: "松山市・若草町",
+    description: "松山市若草町のカフェ。手づくりカレーや焼きカレー、季節のケーキ、プリン、スコーンなどを用意し、モーニングからランチ、午後の喫茶まで時間帯ごとに楽しめます。",
+    signatureDishes: ["手づくりカレー", "焼きカレー", "季節のケーキ・プリン"],
+    address: "〒790-0808 愛媛県松山市若草町2-10", phone: "070-6650-5360",
+    officialUrl: "https://wakakusa-coffee.jp/", officialInfoUrl: "https://wakakusa-coffee.jp/", menuUrl: "https://wakakusa-coffee.jp/", instagramUrl: "https://www.instagram.com/wakakusacoffee_official/",
+    hours: ["平日：9:00〜16:30", "土・日・祝：11:00〜16:30（L.O. 16:00）"],
+    closed: "不定休。最新の営業日は公式Instagramをご確認ください。",
+    parking: "店舗奥側に駐車スペースの案内あり。台数・利用条件は来店前に確認してください。",
+    seats: "公式案内をご確認ください。", access: "松山市若草町。最寄り交通・駐車場は公式案内をご確認ください。",
+    menu: [
+      {id:"wakakusa-morning",name:"モーニングメニュー",description:"平日9:00〜11:00の朝時間帯に提供されるモーニング。",category:"モーニング"},
+      {id:"wakakusa-curry",name:"手づくりカレー",description:"店内で仕込むカレー。ランチの主役となる食事メニュー。",category:"ランチ"},
+      {id:"wakakusa-baked-curry",name:"焼きカレー",description:"熱々の器で楽しむ焼きカレー。",category:"ランチ"},
+      {id:"wakakusa-pudding",name:"自家製プリン",description:"喫茶時間に楽しめる自家製スイーツ。",category:"スイーツ"},
+      {id:"wakakusa-scone",name:"スコーン",description:"コーヒーや紅茶と合わせやすい焼き菓子。",category:"焼き菓子"}
+    ],
+    features:["朝食・モーニング","ランチ","カフェタイム","スイーツ","テイクアウト","駐車場あり"],
+    tags:["松山カフェ","自家製カレー","プリン","スコーン","コーヒー"],
+    instagramPosts:[
+      {url:"https://www.instagram.com/p/DWkNgu3k5h8/",caption:"わかくさ珈琲 公式Instagramの投稿"},
+      {url:"https://www.instagram.com/p/DWfGGWjk-iR/",caption:"わかくさ珈琲 公式Instagramの投稿"},
+      {url:"https://www.instagram.com/p/DWSKRPVE-To/",caption:"わかくさ珈琲 公式Instagramの投稿"}
+    ]
+  }),
+  makeCafe({
+    slug: "tosacoya-kochi", name: "とさこや", englishName: "TOSACOYA",
+    prefecture: "高知", area: "高知市・本町",
+    description: "高知市本町の食堂とカフェ。オーガニックファームの米を使った日替わりランチや、そば粉のガレット、米粉ケーキ、自家焙煎コーヒーなど、食事と喫茶を一か所で楽しめます。",
+    signatureDishes: ["日替わりランチ", "そば粉のガレット", "米粉のケーキ"],
+    address: "〒780-0870 高知県高知市本町5丁目1-4", phone: "088-821-7606",
+    officialUrl: "https://tosacoya.com/", officialInfoUrl: "https://tosacoya.com/about/", menuUrl: "https://tosacoya.com/", instagramUrl: "https://www.instagram.com/tosacoya/",
+    hours: ["10:00〜15:30", "ランチ：11:30〜（L.O. 13:30）／カフェ L.O. 15:00"],
+    closed: "土・日・月曜日（臨時営業・変更は公式案内をご確認ください）。",
+    parking: "駐車場なし。", seats: "公式案内をご確認ください。",
+    access: "とさでん交通・県庁前電停近く。高知市本町。",
+    menu: [
+      {id:"tosacoya-daily-lunch",name:"日替わりランチ",description:"オーガニックファームの米を使った日替わりの食事。内容は日によって変わります。",category:"ランチ"},
+      {id:"tosacoya-soba-galette",name:"そば粉のガレット",description:"そば粉で焼くフランス由来の薄焼き料理。",category:"食事"},
+      {id:"tosacoya-rice-cake",name:"米粉のケーキ",description:"米粉を使った手づくりケーキ。",category:"スイーツ"},
+      {id:"tosacoya-canele",name:"カヌレ",description:"外側を香ばしく焼いた小さな焼き菓子。",category:"焼き菓子"},
+      {id:"tosacoya-coffee",name:"自家焙煎コーヒー",description:"スイーツやランチ後に合わせられるコーヒー。",category:"ドリンク"}
+    ],
+    features:["ランチ","カフェタイム","スイーツ","テイクアウト","地元食材","駅近"],
+    tags:["高知カフェ","オーガニック","米粉","ガレット","自家焙煎"]
+  }),
+  makeCafe({
+    slug: "salon-de-the-tutu", name: "Salon de the TuTu", englishName: "SALON DE THE TUTU",
+    prefecture: "愛媛", area: "松山市・南江戸",
+    description: "松山市南江戸のカフェ。朝のセットやランチ、スリランカティーとケーキを組み合わせたアフタヌーンティーなど、時間帯ごとに異なる喫茶メニューを楽しめます。",
+    signatureDishes: ["フレンチトースト", "TuTuランチ", "スリランカティーのアフタヌーンティー"],
+    address: "愛媛県松山市南江戸4丁目3-58", phone: "089-973-6220",
+    officialUrl: "https://tutu-cafe.jp/", officialInfoUrl: "https://tutu-cafe.jp/access/", menuUrl: "https://tutu-cafe.jp/menu/", instagramUrl: "",
+    hours: ["8:00〜18:00（L.O. 17:00）", "モーニング：8:00〜14:00／ランチ：11:15〜13:45／アフタヌーンティー：14:00〜16:00"],
+    closed: "水曜日。", parking: "33台。", seats: "24席。",
+    access: "松山市南江戸。詳細は公式アクセス案内をご確認ください。",
+    menu: [
+      {id:"tutu-french-toast",name:"フレンチトースト",description:"朝のセットで選べるパンメニュー。",category:"モーニング"},
+      {id:"tutu-japanese-breakfast",name:"和朝食",description:"おむすびと出汁茶などを組み合わせた和の朝食。",category:"モーニング"},
+      {id:"tutu-lunch",name:"TuTuランチ",description:"日替わり内容を含むランチメニュー。提供内容は公式メニューをご確認ください。",category:"ランチ"},
+      {id:"tutu-afternoon-tea",name:"アフタヌーンティー",description:"ケーキとスリランカティーを組み合わせた午後のセット。",category:"アフタヌーンティー"},
+      {id:"tutu-roast-coffee",name:"自家焙煎コーヒー",description:"焙煎後の日数にも配慮したコーヒーを案内。",category:"ドリンク"}
+    ],
+    features:["朝食・モーニング","ランチ","カフェタイム","スイーツ","アフタヌーンティー","駐車場あり"],
+    tags:["松山カフェ","モーニング","アフタヌーンティー","スリランカティー","自家焙煎"]
+  })
+];
+
+const menuAdditions: Record<string, RestaurantMenuItem[]> = {
+  yamadaya: [
+    {id:"yamada-sesame-zaru",name:"胡麻だれざるぶっかけ",description:"冷たく締めた麺に、香ばしい胡麻だれを合わせる一品。",priceYen:920,category:"冷たい"},
+    {id:"yamada-kamaage",name:"釜上げうどん",description:"釜から上げた麺を温かい状態で味わい、小麦の香りともちっとした食感を楽しむ。",priceYen:680,category:"温かい"},
+    {id:"yamada-tempura",name:"天ぷら盛合せ",description:"海老2尾、鳴門金時、かぼちゃ、しそ、季節野菜などを組み合わせた盛合せ。",priceYen:880,category:"天ぷら"},
+    {id:"yamada-oden",name:"おでん（小・大）",description:"自家製鶏つくね、こんにゃく、ちくわなど。甘めの味噌だれを添えるサイドメニュー。",category:"サイドメニュー"},
+    {id:"yamada-shoyumame",name:"しょうゆ豆",description:"炒ったそら豆を甘辛い醤油だれに漬けた香川の郷土料理。",priceYen:350,category:"サイドメニュー"}
+  ],
+  "awa-no-irodori-bizan": [
+    {id:"bizan-seiro",name:"阿波尾鶏のせいろ蒸し",description:"阿波尾鶏と野菜を蒸し上げ、素材の旨みを楽しむ一品。",priceYen:1550,category:"夕食・鶏料理"},
+    {id:"bizan-grilled-chicken",name:"阿波尾鶏の皮パリ焼き",description:"皮目を香ばしく焼いた阿波尾鶏料理。",priceYen:1580,category:"夕食・鶏料理"},
+    {id:"bizan-sashimi",name:"お造り五種盛り",description:"魚介を盛り合わせた刺身。内容は仕入れ・季節で変わる場合があります。",priceYen:2600,category:"刺身"},
+    {id:"bizan-tai-meshi",name:"鯛釜めし（二人前）",description:"注文後に炊き上げる鯛の釜めし。炊き上がりまでの所要時間は注文時に確認を。",priceYen:1200,category:"ごはんもの"},
+    {id:"bizan-tempura-set",name:"天ぷら御膳",description:"天ぷらを主役にしたランチ御膳。",priceYen:1500,category:"ランチ"},
+    {id:"bizan-awa-beef",name:"阿波牛グリル",description:"徳島のブランド牛・阿波牛を焼き上げた料理。",priceYen:1850,category:"ランチ"}
+  ],
+  "ikkou-akitamachi": [
+    {id:"ikkou-bone-in",name:"骨付き阿波尾鶏",description:"阿波尾鶏を骨付きのまま焼き上げる看板料理。詳細は店舗メニューでご確認ください。",category:"看板料理"},
+    {id:"ikkou-yodare",name:"阿波尾鶏のよだれ鶏",description:"阿波尾鶏を使った冷菜。",category:"鶏料理"},
+    {id:"ikkou-sukiyaki-course",name:"阿波尾鶏すき焼きコース",description:"阿波尾鶏をすき焼きで楽しむコース。季節・人数・予約条件を公式案内でご確認ください。",priceYen:3500,category:"コース"}
+  ],
+  "toritotai-naruto": [
+    {id:"toritotai-ramen",name:"とりとたいラーメン",description:"鳴門鯛の旨みと鶏白湯を組み合わせた看板ラーメン。スープの濃さや具材の詳細は店頭・公式SNSでご確認ください。",category:"ラーメン"},
+    {id:"toritotai-shirasu",name:"徳島県産しらす丼",description:"徳島県産しらすを使ったごはんもの。",category:"ごはんもの"}
+  ],
+  "ikkaku-marugame": [
+    {id:"ikkaku-oya",name:"おやどり",description:"親鶏ならではのしっかりした歯ごたえと、噛むほどに広がる旨みを楽しむ骨付鳥。",category:"骨付鳥"},
+    {id:"ikkaku-hina",name:"ひなどり",description:"やわらかくジューシーな食感が特徴の骨付鳥。",category:"骨付鳥"},
+    {id:"ikkaku-torimeshi",name:"とりめし",description:"鶏の旨みを含ませたごはんもの。店舗提供価格・内容は店頭でご確認ください。",category:"サイドメニュー"}
+  ],
+  "moriya-symbol-tower": [
+    {id:"moriya-kakiage-oroshi",name:"かき揚げおろし",description:"瀬戸内海の小海老を使った大きなかき揚げをのせた、シンボルタワー店の看板メニュー。",priceYen:1210,category:"温・冷うどん"},
+    {id:"moriya-kake",name:"かけうどん",description:"いりこや昆布、節類を合わせた出汁を味わう基本の一杯。",priceYen:660,category:"温かい"},
+    {id:"moriya-bukkake",name:"ぶっかけうどん",description:"麺に濃いめの出汁を少量かけ、麺の弾力を楽しむタイプ。",priceYen:660,category:"温・冷うどん"},
+    {id:"moriya-zaru",name:"ざるうどん",description:"冷水で締めた麺をつけ出汁で味わう。麺のコシと歯切れを感じやすい。",priceYen:660,category:"冷たい"},
+    {id:"moriya-naruto-wakame",name:"鳴門わかめうどん",description:"磯の香りと食感が楽しめる鳴門わかめを合わせた一杯。",priceYen:880,category:"温かい"}
+  ],
+  "kadoya-uwajima": [
+    {id:"kadoya-taimeshi",name:"宇和島鯛めし",description:"鯛の刺身を特製のたれや卵と合わせ、ごはんにのせて食べる南予の郷土料理。",category:"郷土料理"},
+    {id:"kadoya-jakoten",name:"じゃこ天",description:"小魚をすり身にして揚げる、愛媛南予の定番練り物。",category:"サイドメニュー"},
+    {id:"kadoya-satsuma",name:"宇和島さつま",description:"魚の身を使った汁をごはんにかけて味わう郷土料理。",category:"郷土料理"}
+  ],
+  "goshiki-matsuyama": [
+    {id:"goshiki-taimeshi",name:"松山鯛めし",description:"鯛と米を炊き込む松山地域の鯛めし。",category:"郷土料理"},
+    {id:"goshiki-taisomen",name:"鯛そうめん",description:"鯛を煮付けなどにして、そうめんと合わせる愛媛の郷土料理。",category:"郷土料理"},
+    {id:"goshiki-gozen",name:"郷土料理の御膳",description:"鯛めしや郷土料理を組み合わせる御膳。内容と価格は公式メニューでご確認ください。",category:"御膳"}
+  ],
+  "hozumi-tei-uwajima": [
+    {id:"hozumi-taimeshi",name:"宇和島鯛めし",description:"鯛の刺身をたれ・卵と合わせ、ごはんと味わう宇和島の代表的な郷土料理。",category:"郷土料理"},
+    {id:"hozumi-satsuma",name:"さつま汁",description:"魚の身を味噌と合わせ、ごはんにかけて食べる南予の郷土料理。",category:"郷土料理"},
+    {id:"hozumi-fukumen",name:"ふくめん",description:"こんにゃくの上に魚そぼろや野菜を彩りよく盛り付ける宇和島の郷土料理。",category:"郷土料理"}
+  ],
+  "myojinmaru-hirome": [
+    {id:"myojinmaru-salt",name:"藁焼き鰹の塩たたき",description:"店頭で藁焼きする鰹を塩で味わう看板料理。藁火の香ばしさと鰹の風味を楽しむ。",category:"鰹料理"},
+    {id:"myojinmaru-sauce",name:"鰹のたたき（たれ）",description:"藁焼きした鰹を薬味とたれで味わう定番の食べ方。",category:"鰹料理"}
+  ],
+  "tsukasa-kochi-honten": [
+    {id:"tsukasa-salt-tataki",name:"鰹の塩たたき",description:"土佐の鰹を塩で味わう一品。",priceYen:1680,category:"鰹料理"},
+    {id:"tsukasa-katsuo-sashimi",name:"鰹のお造り",description:"鰹の味わいを刺身で楽しむ一品。",priceYen:1800,category:"鰹料理"},
+    {id:"tsukasa-korokke",name:"鰹コロッケ",description:"鰹を使った揚げ物のサイドメニュー。",priceYen:650,category:"揚げ物"},
+    {id:"tsukasa-chazuke",name:"鰹茶漬け",description:"鰹を使ったごはんもの。",priceYen:850,category:"ごはんもの"},
+    {id:"tsukasa-sawachi",name:"皿鉢料理",description:"刺身・鰹のたたき・寿司・揚げ物・煮物などを大皿に盛り合わせる土佐の宴席料理。人数・コースで内容が変わります。",category:"郷土料理・コース"}
+  ],
+  "katsuo-bune-tataki-dojo": [
+    {id:"katsuobune-tataki-experience",name:"土佐タタキ道場・藁焼き体験",description:"藁火で鰹を焼き、たたきとして味わう体験。実施時間・予約条件・料金は事前に公式案内をご確認ください。",category:"体験"}
+  ]
+};
+
+const udonProfiles: Record<string, UdonProfile> = {
+  yamadaya: {
+    noodle: "店専用に調整した小麦粉を使い、季節の湿度や気温に合わせて水分・塩分・熟成時間を調整。足踏みや手作業を重ねた麺は、表面のなめらかさと讃岐うどんらしい弾力が持ち味です。釜から上げた直後はもちっとした食感、冷水で締めるとコシがより際立ちます。",
+    broth: "煮干しを複数使った、香りと旨みを感じる出汁が特徴。釜ぶっかけは熱い麺に出汁をかけて香りを楽しみ、ざるぶっかけは冷たく締めた麺でコシと喉越しを楽しむスタイルです。かけうどんの汁と、少量をかけるぶっかけ出汁は役割が異なります。",
+    tempura: "公式お品書きの天ぷら盛合せは、海老2尾、鳴門金時、かぼちゃ、しそ、季節野菜などを組み合わせた内容。揚げ物の量や構成は季節やメニューにより変わるため、注文時に確認すると安心です。",
+    sides: "穴子の押し寿しは定食の組み合わせとして登場。サイドには、鶏つくね・こんにゃく・ちくわなどのおでんや、そら豆を甘辛く煮含めた香川の郷土料理「しょうゆ豆」もあります。"
+  },
+  "moriya-symbol-tower": {
+    noodle: "完全手打ちの生地を空回しなどの工程で鍛え、弾力のある食感に仕上げます。温かいかけではしなやかさ、冷たいざる・ぶっかけでは麺のコシと歯切れが分かりやすく、同じ麺でも食べ方で印象が変わります。",
+    broth: "伊吹島のいりこ、北海道産昆布、鯖節やうるめ節などの節類を組み合わせ、軟水でゆっくり旨みを引き出す出汁。かけうどんは汁をたっぷり味わう一杯、ぶっかけは少量の濃い出汁で麺を主役にする食べ方です。",
+    tempura: "衣は素材の食感を生かすように工夫し、麺のゆで上がりに合わせて揚げるスタイル。シンボルタワー店の名物「かき揚げおろし」は瀬戸内海の小海老を使った大きなかき揚げが特徴です。",
+    sides: "鳴門わかめなどのトッピングを使った一杯のほか、温泉玉子やちくわ天など、うどんに合わせる具材も選択肢。天ぷらを追加するか、かけ・ざる・ぶっかけのシンプルな一杯にするかで食べ方を組み立てられます。"
+  }
+};
+
+const featureMap: Record<string, string[]> = {
+  yamadaya:["ランチ","ディナー","うどん","天ぷら","郷土料理","家族・グループ","観光途中","駐車場あり"],
+  "awa-no-irodori-bizan":["ランチ","ディナー","郷土料理","地元食材","個室","予約可","駅近","家族・グループ"],
+  "ikkou-akitamachi":["ディナー","郷土料理","地元食材","個室","予約可"],
+  "toritotai-naruto":["ランチ","ディナー","ラーメン","駅近","ひとり利用"],
+  "ikkaku-marugame":["ランチ","ディナー","郷土料理","駅近","家族・グループ"],
+  "moriya-symbol-tower":["ランチ","ディナー","うどん","天ぷら","駅近","観光途中"],
+  "taiya-mitsuhama":["ランチ","郷土料理","地元食材","予約可","観光途中"],
+  "kadoya-uwajima":["ランチ","ディナー","郷土料理","魚介・海鮮","駅近","予約可"],
+  "goshiki-matsuyama":["ランチ","ディナー","郷土料理","魚介・海鮮","個室","予約可"],
+  "hozumi-tei-uwajima":["ランチ","ディナー","郷土料理","魚介・海鮮","駅近","予約可"],
+  "myojinmaru-hirome":["ランチ","ディナー","魚介・海鮮","ひとり利用","観光途中"],
+  "tsukasa-kochi-honten":["ランチ","ディナー","郷土料理","魚介・海鮮","個室","予約可"],
+  "katsuo-bune-tataki-dojo":["ランチ","郷土料理","魚介・海鮮","体験あり","家族・グループ","駐車場あり"]
+};
+
+export const restaurants: Restaurant[] = [...baseRestaurants, ...cafeRestaurants].map((restaurant) => ({
+  ...restaurant,
+  venueType: restaurant.venueType || "restaurant",
+  features: restaurant.features || featureMap[restaurant.slug] || [],
+  instagramPosts: restaurant.instagramPosts || [],
+  udonProfile: restaurant.udonProfile || udonProfiles[restaurant.slug],
+  menu: [...restaurant.menu, ...(menuAdditions[restaurant.slug] || [])]
+}));
