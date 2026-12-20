@@ -11,7 +11,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "うどん本陣 山田家 讃岐本店 | THE LAST FRONTIER SHIKOKU",
     description: "屋敷と庭園で味わう讃岐うどん。訪問前に知りたい店舗情報をまとめました。",
-    images: [restaurant.image]
   }
 };
 
