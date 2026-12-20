@@ -14,7 +14,7 @@ export default function OnsenCard({onsen}:{onsen:Onsen}){
    <p>{onsen.description}</p>
    <div className="onsen-card-quality"><span>SPRING TYPE</span><strong>{onsen.springQuality}</strong></div>
    <div className="onsen-card-tags">{onsen.tags.slice(0,4).map(tag=><span key={tag}>{tag}</span>)}</div>
-   <div className="onsen-card-foot"><span>ONSEN GUIDE</span><span className="read-more">DISCOVER <b>↗</b></span></div>
+   <div className="onsen-card-foot"><span className="onsen-card-kind">{onsen.entryKind||(["konpira-onsenkyo","shionoe-onsenkyo","ashizuri-onsenkyo","dogo-onsen","nibukawa-onsen"].includes(onsen.slug)?"温泉郷":"温泉施設")}</span><span className="read-more">DISCOVER <b>↗</b></span></div>
   </div>
  </Link>;
 }
