@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RestaurantTools from "../../../components/RestaurantTools";
+import InstagramPosts from "../../../components/InstagramPosts";
+import UdonProfileSection from "../../../components/UdonProfile";
 import { restaurants } from "../../../data/restaurants";
 
 const restaurant = restaurants.find((item) => item.slug === "yamadaya")!;
@@ -54,11 +56,12 @@ export default function YamadayaArticle() {
             {restaurant.menu.map((item) => (
               <div className="restaurant-menu-row" key={item.id}>
                 <div><span>{item.category}</span><h3>{item.name}</h3><p>{item.description}</p></div>
-                <strong>¥{item.priceYen.toLocaleString("ja-JP")}</strong>
+                <strong>¥{typeof item.priceYen === "number" ? item.priceYen.toLocaleString("ja-JP") : "価格は公式メニューで確認"}</strong>
               </div>
             ))}
           </div>
           <p className="restaurant-small-note">※掲載価格は公式お品書きで確認した参考価格です。季節・メニュー改定・繁忙期の内容変更などにより変わる場合があります。来店前に公式のお品書きを確認してください。</p>
+          {restaurant.udonProfile && <UdonProfileSection profile={restaurant.udonProfile} />}
           <RestaurantTools slug={restaurant.slug} menu={restaurant.menu} />
         </section>
 
@@ -103,8 +106,10 @@ export default function YamadayaArticle() {
               <a href={restaurant.officialUrl} target="_blank" rel="noreferrer">OFFICIAL WEBSITE ↗</a>
               <a href={restaurant.instagramUrl} target="_blank" rel="noreferrer">INSTAGRAM ↗</a>
               <a href={restaurant.menuUrl} target="_blank" rel="noreferrer">OFFICIAL MENU ↗</a>
+              {restaurant.instagramUrl && <a href={restaurant.instagramUrl} target="_blank" rel="noreferrer">INSTAGRAM ↗</a>}
             </div>
           </div>
+          <InstagramPosts name={restaurant.name} profileUrl={restaurant.instagramUrl || undefined} posts={restaurant.instagramPosts || []} />
           <aside className="source-panel">
             <span className="section-label">EDITORIAL TRANSPARENCY</span>
             <p>店舗の住所・営業時間・席数・駐車場・受付方法・メニュー情報は、公式サイトの店舗案内とお品書きを参照しています。編集部の訪問・実食レビューは未実施のため、味・接客・待ち時間・総合点は評価していません。</p>
