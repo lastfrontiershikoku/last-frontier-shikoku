@@ -116,7 +116,7 @@ export const expandedOnsens: Onsen[] = [
     "imageSourceUrl": "",
     "imageNote": "施設写真は掲載許諾の確認後に追加します。",
     "officialUrl": "https://yuyukan.jp/tsurugi-iwado/",
-    "officialInfoUrl": "https://www.awanavi.jp/archives/spot/19131",
+    "officialInfoUrl": "https://www.awanavi.jp/",
     "tags": [
       "徳島",
       "つるぎ町",
@@ -1438,7 +1438,7 @@ export const expandedOnsens: Onsen[] = [
     "hours": "12:00〜21:00（最終受付20:00）。",
     "fee": "大人850円／小人425円（小学生以下）。",
     "closed": "火曜日・水曜日（祝日の場合は営業の案内）。",
-    "address": "〒781-4224 高知県香美市香北町有瀬100",
+    "address": "高知県香美市香北町有瀬100",
     "phone": "0887-59-4777",
     "access": "香美市香北町の物部川ダム湖畔。車でのアクセスが便利です。",
     "parking": "駐車場あり。台数・利用方法は施設へご確認ください。",
@@ -1522,7 +1522,7 @@ export const expandedOnsens: Onsen[] = [
     "hours": "土日祝11:00〜21:00（最終受付20:00）。平日15:00〜21:00（最終受付20:00）。",
     "fee": "大人800円／小人300円（1歳〜小学生）。1歳未満は入浴不可の案内。",
     "closed": "水曜日・木曜日。",
-    "address": "〒782-0008 高知県香美市土佐山田町佐古藪430-1",
+    "address": "高知県香美市土佐山田町佐古敷430-1",
     "phone": "0887-53-4126",
     "access": "JR土佐山田駅から車で約10分。龍河洞観光と組み合わせやすいエリア。",
     "parking": "駐車場あり。台数は施設へご確認ください。",
@@ -1604,7 +1604,7 @@ export const expandedOnsens: Onsen[] = [
     "hours": "8:00〜翌1:00（最終受付翌0:30）。",
     "fee": "大人720円、65歳以上550円、小学生330円、3歳〜未就学児120円。",
     "closed": "毎月第3火曜日。",
-    "address": "〒781- a 高知県高知市北川添8-20",
+    "address": "高知県高知市北川添8-20",
     "phone": "088-861-1126",
     "access": "高知駅から車で約10分。高知IC方面からもアクセスしやすい市街地。",
     "parking": "駐車場あり。台数は施設へご確認ください。",
@@ -1862,7 +1862,7 @@ export const expandedOnsens: Onsen[] = [
     "imageCredit": "",
     "imageSourceUrl": "",
     "imageNote": "施設写真は掲載許諾の確認後に追加します。",
-    "officialUrl": "https://www.matsubagawa.com/",
+    "officialUrl": "https://www.matsubakawa.jp/",
     "officialInfoUrl": "https://kochi-tabi.jp/search_spot.html?id=8193",
     "tags": [
       "高知",
@@ -1959,9 +1959,7 @@ export const expandedOnsens: Onsen[] = [
     "entryKind": "宿泊施設の温泉",
     "dayUseAvailable": true,
     "lastVerified": "2026-12-20"
-  }
-,
-[
+  },
   {
     "slug": "higashi-dogo-kisuke",
     "name": "伊予の湯治場 喜助の湯",
@@ -2110,7 +2108,7 @@ export const expandedOnsens: Onsen[] = [
     "hours": "9:00〜21:00（最終受付20:30）。",
     "fee": "大人400円／小人200円（小学生）／幼児100円（3歳以上）の観光案内掲載料金。改定の有無は施設へご確認ください。",
     "closed": "毎週月曜日（祝日の場合は翌日）。",
-    "address": "〒781-3111 高知県高知市鏡大利1",
+    "address": "高知県高知市鏡大利1",
     "phone": "088-896-2345",
     "access": "高知自動車道・伊野ICから車で約10分。",
     "parking": "無料駐車場あり。",
@@ -2160,7 +2158,7 @@ export const expandedOnsens: Onsen[] = [
     "imageSourceUrl": "",
     "imageNote": "施設写真は掲載許諾の確認後に追加します。",
     "officialUrl": "https://kochi-tabi.jp/search_spot.html?ID=7933",
-    "officialInfoUrl": "https://www.inofan.jp/spot/吾北むささび温泉/",
+    "officialInfoUrl": "https://www.inofan.jp/spot/%E5%90%BE%E5%8C%97%E3%82%80%E3%81%95%E3%81%B3%E6%B8%A9%E6%B3%89/",
     "tags": [
       "高知",
       "いの町",
@@ -2343,5 +2341,4 @@ export const expandedOnsens: Onsen[] = [
     "dayUseAvailable": true,
     "lastVerified": "2026-12-20"
   }
-]
 ];
