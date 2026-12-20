@@ -19,7 +19,7 @@ export default function InstagramPosts({ name, profileUrl, posts = [] }: { name:
         {profileUrl && <a href={profileUrl} target="_blank" rel="noreferrer">OPEN INSTAGRAM PROFILE ↗</a>}
       </div>
       {validPosts.length > 0 ? <div className="restaurant-ig-grid">
-        {validPosts.map((post) => <article className="restaurant-ig-post" key={post.url}><iframe title={name + " Instagram post"} src={post.embedUrl!} loading="lazy" allowTransparency /><a href={post.url} target="_blank" rel="noreferrer">{post.caption || "VIEW POST ON INSTAGRAM"} ↗</a></article>)}
+        {validPosts.map((post) => <article className="restaurant-ig-post" key={post.url}><iframe title={name + " Instagram post"} src={post.embedUrl!} loading="lazy" /><a href={post.url} target="_blank" rel="noreferrer">{post.caption || "VIEW POST ON INSTAGRAM"} ↗</a></article>)}
       </div> : <div className="restaurant-ig-empty"><span>POST EMBEDS NOT REGISTERED</span><p>公式プロフィールへのリンクを掲載しています。個別投稿URLを確認できたものから埋め込みを追加します。</p></div>}
     </section>
   );

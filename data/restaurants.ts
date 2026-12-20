@@ -240,7 +240,7 @@ const baseRestaurants: Restaurant[] = [
     phone: "087-802-5177",
     officialUrl: "https://moriya-symbol.jp/",
     officialInfoUrl: "https://moriya-symbol.jp/about",
-    menuUrl: "https://moriya-symbol.jp/",
+    menuUrl: "https://moriya-symbol.jp/free/menu",
     instagramUrl: "",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=本格手打もり家+高松シンボルタワー店",
     hours: ["昼：11:00〜15:00（L.O. 14:30）", "夜：17:00〜21:00（L.O. 20:30）"],

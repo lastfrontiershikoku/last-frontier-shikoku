@@ -56,7 +56,7 @@ export default function YamadayaArticle() {
             {restaurant.menu.map((item) => (
               <div className="restaurant-menu-row" key={item.id}>
                 <div><span>{item.category}</span><h3>{item.name}</h3><p>{item.description}</p></div>
-                <strong>¥{typeof item.priceYen === "number" ? item.priceYen.toLocaleString("ja-JP") : "価格は公式メニューで確認"}</strong>
+                <strong>{typeof item.priceYen === "number" ? "¥" + item.priceYen.toLocaleString("ja-JP") : "価格は公式メニューで確認"}</strong>
               </div>
             ))}
           </div>
