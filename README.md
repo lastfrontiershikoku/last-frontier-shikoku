@@ -5,7 +5,7 @@ Built with Next.js App Router, React, TypeScript and CSS.
 
 ## Features
 
-- The Onsen Encyclopedia at /onsen, with searchable prefecture/type/usage filters and 57 Shikoku onsen destinations and facilities at /onsen/[slug]
+- The Onsen Encyclopedia at /onsen, with searchable prefecture/type/usage filters and 66 Shikoku onsen destinations and facilities at /onsen/[slug]
 
 - Four-prefecture destination discovery and spot directory
 - Food & Restaurants directory at /food
