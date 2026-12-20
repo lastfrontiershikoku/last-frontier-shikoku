@@ -8,6 +8,7 @@ import type {Onsen} from "../data/onsen";
 const prefectures=["すべて","徳島","香川","愛媛","高知"];
 const types=["すべて",...Array.from(new Set(onsens.map(item=>item.onsenType)))];
 const accessTypes=["すべて","日帰り入浴可","宿泊施設・温泉郷中心","足湯あり"];
+const categories=["すべて","温泉郷","温泉施設","宿泊施設の温泉","人工温泉施設"];
 
 function entryKind(onsen:Onsen){
  if(onsen.entryKind) return onsen.entryKind;
@@ -27,6 +28,7 @@ export default function OnsenDirectory(){
  const [prefecture,setPrefecture]=useState("すべて");
  const [type,setType]=useState("すべて");
  const [access,setAccess]=useState("すべて");
+ const [category,setCategory]=useState("すべて");
  const [query,setQuery]=useState("");
  const filtered=useMemo(()=>{
   const q=query.trim().toLocaleLowerCase("ja-JP");
@@ -34,22 +36,24 @@ export default function OnsenDirectory(){
    const text=[onsen.name,onsen.englishName,onsen.prefecture,onsen.area,onsen.onsenType,onsen.subtitle,onsen.description,onsen.springQuality,onsen.bathingStyle,onsen.dayUse,onsen.entryKind||"",...onsen.highlights,...onsen.tags].join(" ").toLocaleLowerCase("ja-JP");
    return (prefecture==="すべて"||onsen.prefecture===prefecture)
     &&(type==="すべて"||onsen.onsenType===type)
+    &&(category==="すべて"||entryKind(onsen)===category)
     &&matchesAccess(access,onsen)
     &&(!q||text.includes(q));
   });
- },[prefecture,type,access,query]);
+ },[prefecture,type,access,category,query]);
  const counts=prefectures.slice(1).map(name=>({name,count:onsens.filter(item=>item.prefecture===name).length}));
- function reset(){setPrefecture("すべて");setType("すべて");setAccess("すべて");setQuery("");}
+ function reset(){setPrefecture("すべて");setType("すべて");setAccess("すべて");setCategory("すべて");setQuery("");}
  return <div className="onsen-directory">
   <div className="onsen-overview">
    <div className="onsen-overview-total"><strong>{onsens.length.toString().padStart(2,"0")}</strong><span>ONSEN DESTINATIONS & BATHS</span></div>
    <div className="onsen-prefecture-counts">{counts.map(item=><button key={item.name} type="button" onClick={()=>setPrefecture(item.name)} className={prefecture===item.name?"onsen-prefecture-count selected":"onsen-prefecture-count"}><span>{item.name}</span><strong>{item.count.toString().padStart(2,"0")}</strong></button>)}</div>
   </div>
   <div className="onsen-filter-panel">
-   <div className="onsen-filter-heading"><div><div className="section-label">FIND YOUR ONSEN</div><p>県・温泉のタイプ・利用スタイルから探す</p></div><button type="button" onClick={reset} className="onsen-reset">RESET FILTERS ↺</button></div>
+   <div className="onsen-filter-heading"><div><div className="section-label">FIND YOUR ONSEN</div><p>県・温泉のタイプ・施設区分・利用スタイルから探す</p></div><button type="button" onClick={reset} className="onsen-reset">RESET FILTERS ↺</button></div>
    <div className="onsen-filter-block"><span className="onsen-filter-label">PREFECTURE</span><div className="onsen-filter-buttons">{prefectures.map(item=><button key={item} type="button" onClick={()=>setPrefecture(item)} className={prefecture===item?"filter active":"filter"}>{item}</button>)}</div></div>
    <div className="onsen-filter-selects">
     <label><span className="onsen-filter-label">ONSEN SETTING</span><select value={type} onChange={e=>setType(e.target.value)} aria-label="温泉のタイプ">{types.map(item=><option value={item} key={item}>{item}</option>)}</select></label>
+    <label><span className="onsen-filter-label">FACILITY TYPE</span><select value={category} onChange={e=>setCategory(e.target.value)} aria-label="施設区分">{categories.map(item=><option value={item} key={item}>{item}</option>)}</select></label>
     <label><span className="onsen-filter-label">BATHING STYLE</span><select value={access} onChange={e=>setAccess(e.target.value)} aria-label="入浴スタイル">{accessTypes.map(item=><option value={item} key={item}>{item}</option>)}</select></label>
    </div>
    <div className="onsen-search"><input placeholder="温泉名・泉質・景色・看板の特徴で検索" aria-label="温泉検索" value={query} onChange={e=>setQuery(e.target.value)}/><span>⌕</span></div>
