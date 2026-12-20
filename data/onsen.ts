@@ -1,11 +1,13 @@
+import { expandedOnsens } from "./onsen-expanded";
 export type OnsenBathOption={name:string;hours:string;fee:string;notes?:string};
 export type Onsen={
+ entryKind?:"温泉郷"|"温泉施設"|"宿泊施設の温泉"|"人工温泉施設";dayUseAvailable?:boolean;footbathAvailable?:boolean;
  slug:string;name:string;englishName:string;prefecture:string;area:string;onsenType:string;subtitle:string;description:string;
  highlights:string[];springQuality:string;bathingStyle:string;dayUse:string;hours:string;fee:string;closed:string;
  address:string;phone:string;access:string;parking:string;facilities?:OnsenBathOption[];
  image:string;imageCredit:string;imageSourceUrl:string;imageNote:string;officialUrl:string;officialInfoUrl:string;tags:string[];lastVerified:string;
 };
-export const onsens:Onsen[]=[
+const baseOnsens:Onsen[]=[
 {
  slug:"iya-onsen",name:"祖谷温泉",englishName:"IYA ONSEN",prefecture:"徳島",area:"三好市・祖谷渓",onsenType:"渓谷・秘湯",
  subtitle:"ケーブルカーで谷底へ。渓谷の湯に身をゆだねる",
@@ -180,3 +182,5 @@ export const onsens:Onsen[]=[
  tags:["高知","高知市","城下町","日帰り入浴","ナトリウム塩化物泉","サウナ"],lastVerified:"2026-12-20"
 }
 ];
+
+export const onsens: Onsen[] = [...baseOnsens, ...expandedOnsens];

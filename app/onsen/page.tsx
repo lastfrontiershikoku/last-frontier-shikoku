@@ -5,7 +5,7 @@ import {onsens} from "../../data/onsen";
 
 export const metadata:Metadata={
  title:"The Onsen Encyclopedia | Shikoku Hot Springs — THE LAST FRONTIER SHIKOKU",
- description:"徳島・香川・愛媛・高知の温泉郷、秘湯、日帰り温浴施設を泉質・景観・利用スタイルから探せる四国温泉ガイド。"
+ description:"徳島・香川・愛媛・高知の温泉郷、日帰り温泉、公衆浴場、宿泊施設の温泉を泉質・景観・利用スタイルから探せる四国温泉ガイド。"
 };
 
 export default function OnsenPage(){
@@ -27,7 +27,7 @@ export default function OnsenPage(){
    <div>
     <p className="onsen-intro-kicker">MOUNTAIN AIR. MINERAL WATER. TIMELESS RITUALS.</p>
     <h2>Four prefectures,<br/><em>many ways to unwind.</em></h2>
-    <p>四国の温泉は、ひとつの表情に収まりません。徳島の深い渓谷にあるケーブルカーで向かう露天風呂、香川の門前町に湧く温泉宿、愛媛の歴史ある公衆浴場、そして高知の岬や山里の湯。土地の景色とともに、温泉の個性を知るためのエンサイクロペディアです。</p>
+    <p>四国の温泉は、ひとつの表情に収まりません。徳島の渓谷にある秘湯、香川の町なかの日帰り湯、小豆島のリゾート温泉、愛媛の歴史ある共同浴場、高知の清流沿いや山里の温泉宿まで。温泉郷だけでなく、日帰り施設や宿泊施設の浴場も含め、施設ごとの湯の個性と利用条件を調べられるエンサイクロペディアです。</p>
    </div>
   </section>
 
