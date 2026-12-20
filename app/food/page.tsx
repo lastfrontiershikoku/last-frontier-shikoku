@@ -1,27 +1,4 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import FoodDirectory from "../../components/FoodDirectory";
-
-export const metadata: Metadata = {
-  title: "Food & Restaurants | THE LAST FRONTIER SHIKOKU",
-  description: "四国のレストラン、郷土料理、ローカルフードを探す。現地取材と公式情報をもとに、訪問前に知りたいことを紹介します。"
-};
-
-export default function FoodPage() {
-  return (
-    <main className="listing-page food-page">
-      <div className="section-wrap">
-        <div className="section-label">EAT & DRINK — THE SHIKOKU FOOD DIRECTORY</div>
-        <h1 className="page-title">Taste <em>Shikoku.</em></h1>
-        <p className="page-lead">讃岐うどんから郷土料理、地元の食堂まで。四国の食を、料理の背景とお店の情報の両方から探すためのディレクトリです。</p>
-        <div className="food-intro-band">
-          <div>
-            <span className="feature-kicker">LOCAL FOOD, LOCAL STORIES.</span>
-            <h2>A place is best understood <em>through its food.</em></h2>
-          </div>
-          <p>営業時間、アクセス、駐車場、注文方法など、旅先で役立つ情報もひとつずつ確認しながら掲載していきます。</p>
-        </div>
-        <FoodDirectory />
-      </div>
-    </main>
-  );
-}
+export const metadata:Metadata={title:"Food & Restaurants of Shikoku | THE LAST FRONTIER SHIKOKU",description:"徳島・香川・愛媛・高知のレストラン、郷土料理、ご当地グルメを県・料理ジャンル・看板料理から探せる四国グルメディレクトリ。"};
+export default function FoodPage(){return <main className="listing-page food-page"><div className="section-wrap"><div className="section-label">EAT & DRINK — THE SHIKOKU FOOD DIRECTORY</div><h1 className="page-title">Taste <em>Shikoku.</em></h1><p className="page-lead">阿波尾鶏、骨付鳥、讃岐うどん、鯛めし、宇和島の郷土料理、土佐のカツオ。四国4県の食文化を、料理の背景と、実際に訪ねられるお店の情報から探すディレクトリです。</p><div className="food-intro-band"><div><span className="feature-kicker">LOCAL FOOD, LOCAL STORIES.</span><h2>Four prefectures.<br/><em>One table of Shikoku.</em></h2></div><p>まずは公式店舗情報をもとに、住所・営業時間・アクセス・看板料理を整理。現地取材を終えた店から、実食レビューや編集部評価を追加していきます。</p></div><FoodDirectory /></div></main>;}
