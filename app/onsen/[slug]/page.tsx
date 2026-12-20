@@ -23,7 +23,7 @@ export default function OnsenDetailPage({params}:PageProps){
   <div className="section-wrap onsen-detail-body" id="onsen-info">
    <div className="restaurant-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/onsen">ONSEN</Link><span>/</span><span>{onsen.prefecture.toUpperCase()}</span></div>
    {onsen.imageNote&&onsen.image&&<p className="restaurant-image-note">{onsen.imageNote} <span>{onsen.imageCredit}</span> <a href={onsen.imageSourceUrl} target="_blank" rel="noreferrer">PHOTO SOURCE ↗</a></p>}
-   <div className="onsen-status-line"><span className="section-label">{onsen.onsenType}</span><span>INFORMATION CHECKED {onsen.lastVerified}</span></div>
+   <div className="onsen-status-line"><span className="section-label">{onsen.onsenType}</span><span>{onsen.entryKind||(["konpira-onsenkyo","shionoe-onsenkyo","ashizuri-onsenkyo","dogo-onsen","nibukawa-onsen"].includes(onsen.slug)?"温泉郷":"温泉施設")}</span><span>INFORMATION CHECKED {onsen.lastVerified}</span></div>
    <div className="onsen-detail-lead">
     <article><div className="section-label">01 — THE CHARACTER OF THE WATER</div><h2>{onsen.name},<br/><em>in its own element.</em></h2><p>{onsen.description}</p><div className="onsen-highlights">{onsen.highlights.map(item=><span key={item}>{item}</span>)}</div></article>
     <aside className="onsen-spring-panel"><span className="section-label">SPRING PROFILE</span><h3>泉質</h3><p>{onsen.springQuality}</p><h3>入浴スタイル</h3><p>{onsen.bathingStyle}</p></aside>
