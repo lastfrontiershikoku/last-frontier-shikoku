@@ -187,3 +187,66 @@
  .photo-credits-page .photo-policy-panel{padding:25px 22px}
  .detail-photo-credit{font-size:6px}
 }
+
+
+/* Expanded four-prefecture food directory */
+.food-directory-overview{display:grid;grid-template-columns:170px 1fr;gap:22px;background:var(--cream);padding:24px 28px;margin:0 0 32px}
+.food-directory-stat{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.food-directory-stat strong{font:500 44px 'Playfair Display',serif}
+.food-directory-stat span{font-size:8px;letter-spacing:1.2px;color:var(--muted);line-height:1.6}
+.food-directory-prefectures{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.food-prefecture-count{border:1px solid var(--line);background:transparent;padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer;color:var(--ink)}
+.food-prefecture-count span{font-size:10px;letter-spacing:1px}
+.food-prefecture-count strong{font:500 23px 'Playfair Display',serif}
+.food-prefecture-count.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+.food-filter-panel{border:1px solid var(--line);padding:26px 28px;margin-bottom:30px}
+.food-filter-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}
+.food-filter-heading p{font-size:11px;color:var(--muted);margin:6px 0 0}
+.food-reset-button{border:0;border-bottom:1px solid var(--green);background:transparent;font-size:8px;letter-spacing:1.2px;padding:7px 0;cursor:pointer;color:var(--green)}
+.food-filter-block{display:flex;flex-direction:column;gap:12px}
+.food-filter-label{display:block;font-size:8px;letter-spacing:1.6px;color:var(--green);font-weight:700;margin-bottom:8px}
+.food-filter-selects{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.food-filter-selects select{width:100%;padding:12px;border:1px solid var(--line);background:var(--paper);font:inherit;font-size:11px;color:var(--ink)}
+.food-search-row{position:relative;margin-top:18px;border-bottom:1px solid #aeb6ad;padding-bottom:9px}
+.food-search-row input{width:100%;padding:11px 30px 11px 4px;border:0;background:transparent;font:inherit;font-size:12px;outline:none}
+.food-search-icon{position:absolute;right:5px;top:7px;font-size:23px;color:var(--green)}
+.food-results-heading{align-items:center}
+.food-results-heading strong{font:500 25px 'Playfair Display',serif}
+.food-results-heading span{font-size:8px;letter-spacing:1.3px;color:var(--muted)}
+.restaurant-card{min-height:100%}
+.restaurant-card-category{position:absolute;right:12px;top:12px;background:rgba(250,249,245,.94);padding:6px 9px;font-size:8px;letter-spacing:.7px;color:var(--ink)}
+.restaurant-card-copy{display:flex;flex-direction:column;min-height:220px}
+.restaurant-signature-dishes{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 18px}
+.restaurant-signature-dishes span,.restaurant-taxonomy span,.restaurant-signature-list span{font-size:9px;color:var(--green);background:var(--cream);padding:6px 9px}
+.restaurant-card-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.restaurant-review-pending{font-size:7px;letter-spacing:.8px;color:var(--muted)}
+.food-empty-state{padding:65px 20px;text-align:center;background:var(--cream)}
+.food-empty-state>span{font-size:9px;letter-spacing:1.7px;color:var(--green)}
+.food-empty-state p{font-size:12px;color:var(--muted);line-height:1.8}
+.food-empty-state .outline-link{background:transparent;cursor:pointer}
+.directory-editorial-note{margin-top:42px;padding-top:25px;border-top:1px solid var(--line)}
+.directory-editorial-note p{font-size:11px;line-height:2;color:#68736d;max-width:800px}
+.directory-editorial-note>a{display:inline-block;margin-top:8px;font-size:8px;letter-spacing:1.5px;border-bottom:1px solid var(--green);padding-bottom:6px}
+.restaurant-hero-pending{background:linear-gradient(135deg,#263e42,#667a70);color:#fff}
+.restaurant-hero-photo-pending{position:absolute;right:5%;bottom:24px}
+.restaurant-hero-photo-credit{position:absolute;z-index:2;right:5%;bottom:20px;background:rgba(15,34,39,.72);color:#fff;padding:7px 10px;font-size:7px;letter-spacing:.7px}
+.restaurant-generic-lead{padding-top:65px}
+.restaurant-taxonomy{display:flex;gap:7px;flex-wrap:wrap;margin-top:22px}
+.restaurant-signature-list{display:flex;gap:8px;flex-wrap:wrap;margin:25px 0}
+@media(max-width:850px){
+ .food-directory-overview{grid-template-columns:1fr;gap:14px;padding:20px}
+ .food-directory-stat{border-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+ .food-directory-stat strong{font-size:36px}
+ .food-directory-prefectures{grid-template-columns:repeat(4,1fr)}
+ .food-prefecture-count{padding:10px 8px}
+ .food-prefecture-count span{font-size:8px}
+ .food-filter-panel{padding:22px 18px}
+ .food-filter-selects{grid-template-columns:1fr}
+ .food-results-heading{align-items:flex-start;gap:8px;flex-direction:column}
+ .restaurant-card-copy{min-height:230px}
+}
+@media(max-width:480px){
+ .food-directory-prefectures{grid-template-columns:repeat(2,1fr)}
+ .restaurant-card-image{height:195px}
+ .restaurant-card-foot{align-items:flex-start;flex-direction:column}
+}
