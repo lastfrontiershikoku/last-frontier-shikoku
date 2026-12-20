@@ -9,7 +9,7 @@ export default function SiteHeader() {
     <nav className={open ? "nav nav-open" : "nav"}>
       <Link href="/#explore" onClick={() => setOpen(false)}>EXPLORE</Link>
       <Link href="/food" onClick={() => setOpen(false)}>FOOD</Link>
-      <Link href="/#onsen" onClick={() => setOpen(false)}>ONSEN</Link>
+      <Link href="/onsen" onClick={() => setOpen(false)}>ONSEN</Link>
       <Link href="/#journal" onClick={() => setOpen(false)}>JOURNAL</Link>
       <Link href="/#plan" onClick={() => setOpen(false)}>PLAN YOUR TRIP</Link>
     </nav>

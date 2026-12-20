@@ -250,3 +250,162 @@
  .restaurant-card-image{height:195px}
  .restaurant-card-foot{align-items:flex-start;flex-direction:column}
 }
+
+/* THE ONSEN ENCYCLOPEDIA */
+.onsen-page{padding:0}
+.onsen-page-hero{height:610px;position:relative;display:flex;align-items:center;background:var(--ink);color:#fff;overflow:hidden}
+.onsen-page-hero-image{position:absolute;inset:0;background:url('https://www.iyokannet.jp/photo/download/1189/1ed5d3ec602ef5d09d1c77be37911d10146b3ba8') center 48%/cover}
+.onsen-page-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,24,29,.78),rgba(8,24,29,.28) 70%),linear-gradient(0deg,rgba(8,24,29,.45),transparent 70%)}
+.onsen-page-hero-content{position:relative;z-index:1}
+.onsen-hero-kicker{font-size:9px;letter-spacing:2.2px;color:#d4e0d4}
+.onsen-page-hero h1{font:500 clamp(54px,7vw,88px)/1.02 'Playfair Display',serif;letter-spacing:-2px;margin:27px 0}
+.onsen-page-hero h1 em{color:#c8d5c7}
+.onsen-page-hero-content p{max-width:610px;font-size:13px;line-height:2.1;color:#e0e7e2}
+.onsen-hero-credit{position:absolute;right:5.5%;bottom:20px;z-index:2;background:rgba(15,34,39,.72);padding:7px 10px;font-size:7px;letter-spacing:.7px}
+.onsen-intro{display:grid;grid-template-columns:.7fr 1.5fr;gap:8%;padding:110px 0 100px}
+.onsen-intro-kicker{font-size:8px;letter-spacing:2px;color:var(--green);margin:0 0 16px}
+.onsen-intro h2{font:500 clamp(37px,4.5vw,58px)/1.15 'Playfair Display',serif;margin:0 0 24px}
+.onsen-intro h2 em{color:var(--green)}
+.onsen-intro>div:last-child>p:last-child{max-width:740px;font-size:13px;line-height:2.15;color:#66736c}
+.onsen-featured{padding:20px 0 115px}
+.onsen-experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.onsen-experience-card{min-height:320px;background:var(--ink);color:#fff;padding:27px 28px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;overflow:hidden}
+.onsen-experience-card:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(105,133,116,.3),transparent 55%),linear-gradient(0deg,rgba(5,20,25,.8),rgba(5,20,25,.12))}
+.onsen-experience-card>*{position:relative}
+.onsen-experience-card span{font-size:8px;letter-spacing:1.8px;color:#d0dfd1}
+.onsen-experience-card h3{font:500 clamp(26px,3vw,38px)/1.08 'Playfair Display',serif;margin:18px 0}
+.onsen-experience-card p{font-size:11px;line-height:1.9;color:#d4dfd7;max-width:330px;margin:0 0 25px}
+.onsen-experience-card b{font-size:8px;letter-spacing:1.4px;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:8px}
+.onsen-directory-section{background:var(--cream);padding:105px 0 115px}
+.onsen-directory-overview{display:grid;grid-template-columns:180px 1fr;gap:22px;background:var(--paper);padding:24px 28px;margin-bottom:30px}
+.onsen-overview-total{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line)}
+.onsen-overview-total strong{font:500 42px 'Playfair Display',serif}
+.onsen-overview-total span{font-size:8px;letter-spacing:1.1px;color:var(--muted)}
+.onsen-prefecture-counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.onsen-prefecture-count{border:1px solid var(--line);background:transparent;color:var(--ink);padding:12px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:pointer}
+.onsen-prefecture-count span{font-size:10px;letter-spacing:1px}
+.onsen-prefecture-count strong{font:500 23px 'Playfair Display',serif}
+.onsen-prefecture-count.selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+.onsen-filter-panel{background:var(--paper);border:1px solid var(--line);padding:26px 28px;margin-bottom:30px}
+.onsen-filter-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.onsen-filter-heading p{font-size:11px;color:var(--muted);margin:6px 0 0}
+.onsen-reset{border:0;border-bottom:1px solid var(--green);background:transparent;color:var(--green);font-size:8px;letter-spacing:1.3px;padding:7px 0;cursor:pointer}
+.onsen-filter-block{display:flex;flex-direction:column;gap:10px}
+.onsen-filter-label{display:block;font-size:8px;letter-spacing:1.5px;font-weight:700;color:var(--green);margin-bottom:8px}
+.onsen-filter-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.onsen-filter-selects{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.onsen-filter-selects select{width:100%;padding:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:11px}
+.onsen-search{position:relative;margin-top:18px;border-bottom:1px solid #aeb6ad}
+.onsen-search input{width:100%;border:0;background:transparent;padding:12px 35px 12px 4px;font:inherit;font-size:12px;outline:none}
+.onsen-search span{position:absolute;right:5px;top:7px;font-size:22px;color:var(--green)}
+.onsen-results-row{display:flex;justify-content:space-between;align-items:center;margin:0 0 18px}
+.onsen-results-row strong{font:500 25px 'Playfair Display',serif}
+.onsen-results-row strong span{font:700 8px 'DM Sans',sans-serif;letter-spacing:1.3px;color:var(--muted)}
+.onsen-results-row>span{font-size:8px;letter-spacing:1.3px;color:var(--muted)}
+.onsen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
+.onsen-card{display:flex;flex-direction:column;background:var(--paper);border:1px solid rgba(20,43,49,.09);min-width:0;transition:transform .25s,box-shadow .25s}
+.onsen-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(20,43,49,.08)}
+.onsen-card-image{height:210px;position:relative;background-size:cover;background-position:center}
+.onsen-card-image.photo-pending{display:grid;place-items:center;background:linear-gradient(135deg,#d9e1d8,#9aada1)}
+.onsen-card-area,.onsen-card-type,.onsen-photo-credit{position:absolute;background:rgba(15,34,39,.78);color:#fff;padding:6px 9px;font-size:7px;letter-spacing:.9px;z-index:1}
+.onsen-card-area{left:12px;top:12px}.onsen-card-type{right:12px;bottom:12px}.onsen-photo-credit{left:12px;bottom:12px}
+.onsen-card-copy{padding:20px;display:flex;flex-direction:column;flex:1}
+.onsen-card-copy h2{font:500 23px/1.25 'Playfair Display',serif;margin:9px 0}
+.onsen-card-subtitle{font-size:11px!important;color:var(--green)!important;margin:0 0 11px!important;min-height:auto!important}
+.onsen-card-copy>p{font-size:10px;line-height:1.85;color:#737a75;min-height:70px;margin:0 0 17px}
+.onsen-card-quality{background:var(--cream);padding:12px 13px;margin-bottom:14px;display:flex;flex-direction:column;gap:6px}
+.onsen-card-quality span{font-size:7px;letter-spacing:1.4px;color:var(--green)}
+.onsen-card-quality strong{font-size:10px;font-weight:500;line-height:1.7}
+.onsen-card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.onsen-card-tags span{font-size:8px;background:#eef0e9;color:#69766c;padding:5px 7px}
+.onsen-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.onsen-card-foot>span:first-child{font-size:7px;letter-spacing:1.2px;color:var(--muted)}
+.onsen-empty{padding:60px 20px;text-align:center;background:var(--paper)}
+.onsen-empty strong{font-size:9px;letter-spacing:1.6px;color:var(--green)}
+.onsen-empty p{font-size:11px;color:var(--muted)}
+.onsen-editorial-note{background:var(--paper);padding:26px 30px;margin-top:38px}
+.onsen-editorial-note p{font-size:11px;line-height:1.95;color:#68736d;max-width:900px}
+.onsen-editorial-note>a{display:inline-block;margin-top:8px;font-size:8px;letter-spacing:1.4px;border-bottom:1px solid var(--green);padding-bottom:6px}
+.onsen-guide-notes{padding:110px 0 120px}
+.onsen-guide-notes-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:8%;margin-top:28px}
+.onsen-guide-notes h2{font:500 clamp(38px,4.4vw,54px)/1.15 'Playfair Display',serif;margin:0 0 23px}
+.onsen-guide-notes h2 em{color:var(--green)}
+.onsen-guide-notes-grid>div:first-child>p{font-size:12px;line-height:2;color:#68736d;max-width:490px}
+.onsen-guide-note-list article{padding:17px 0;border-top:1px solid var(--line)}
+.onsen-guide-note-list article>span{font-size:7px;letter-spacing:1.5px;color:var(--green)}
+.onsen-guide-note-list h3{font:500 20px 'Playfair Display',serif;margin:7px 0}
+.onsen-guide-note-list p{font-size:10px;line-height:1.85;color:#737a75;margin:0}
+.onsen-plan-band{background:var(--ink);color:#fff;padding:85px 0 95px}
+.onsen-plan-band .section-label{color:#b8c8b6}
+.onsen-plan-band h2{font:500 clamp(38px,5vw,62px)/1.12 'Playfair Display',serif;margin:22px 0}
+.onsen-plan-band h2 em{color:#b8c8b6}
+.onsen-plan-band p{font-size:12px;line-height:2;color:#c3cbc6;max-width:500px;margin:0 0 28px}
+.onsen-detail-hero{min-height:560px;background-size:cover;background-position:center;position:relative;display:flex;align-items:center;background-color:var(--ink);color:#fff}
+.onsen-detail-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,26,31,.78),rgba(9,26,31,.2) 75%)}
+.onsen-detail-hero-pending{background:linear-gradient(135deg,#20383d,#748a7b)}
+.onsen-detail-hero-content{position:relative;z-index:1;padding:70px 0}
+.onsen-detail-hero-content>span{font-size:8px;letter-spacing:1.8px;color:#d0ddd2}
+.onsen-detail-hero h1{font:500 clamp(43px,6vw,72px)/1.1 'Playfair Display',serif;margin:20px 0}
+.onsen-detail-hero p{font-size:14px;line-height:1.8;max-width:600px;color:#e1e8e1}
+.onsen-photo-pending-label{position:absolute;z-index:1;right:5%;bottom:25px}
+.onsen-detail-photo-credit{position:absolute;z-index:2;right:5%;bottom:20px;background:rgba(15,34,39,.72);padding:7px 10px;font-size:7px;letter-spacing:.7px}
+.onsen-detail-body{padding:35px 0 115px}
+.onsen-status-line{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:var(--cream);font-size:8px;letter-spacing:1.1px}
+.onsen-status-line>span:last-child{color:var(--muted)}
+.onsen-detail-lead{display:grid;grid-template-columns:1.35fr .8fr;gap:8%;padding:75px 0 55px}
+.onsen-detail-lead h2{font:500 clamp(35px,4.2vw,53px)/1.17 'Playfair Display',serif;margin:18px 0}
+.onsen-detail-lead h2 em{color:var(--green)}
+.onsen-detail-lead article>p{font-size:13px;line-height:2.1;color:#68736d}
+.onsen-highlights{display:flex;flex-direction:column;gap:8px;margin-top:25px}
+.onsen-highlights span{font-size:10px;padding:10px 12px;background:var(--cream)}
+.onsen-spring-panel{background:var(--ink);color:#fff;padding:28px;height:max-content}
+.onsen-spring-panel .section-label{color:#b8c8b6}
+.onsen-spring-panel h3{font:500 18px 'Playfair Display',serif;margin:22px 0 8px}
+.onsen-spring-panel p{font-size:11px;line-height:1.9;color:#d5dfd7}
+.onsen-section{padding:65px 0;border-top:1px solid var(--line)}
+.onsen-section .section-heading{margin:18px 0 30px}
+.onsen-section .section-heading h2{font:500 clamp(34px,4.3vw,52px)/1.15 'Playfair Display',serif;margin:0}
+.onsen-section .section-heading h2 em{color:var(--green)}
+.onsen-section .section-heading>p{font-size:8px;letter-spacing:1.4px;color:var(--muted)}
+.onsen-facility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.onsen-facility-card{padding:22px;background:var(--cream)}
+.onsen-facility-card h3{font:500 18px 'Playfair Display',serif;margin:12px 0}
+.onsen-facility-card p{font-size:10px;line-height:1.7;color:#68736d}
+.onsen-facility-card strong{display:block;font-size:11px;font-weight:600}
+.onsen-facility-card small{display:block;font-size:9px;line-height:1.8;color:var(--muted);margin-top:10px}
+.onsen-visitor-grid{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);padding:25px 30px;gap:0 35px}
+.onsen-visitor-grid>div{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid #d1d3ca}
+.onsen-visitor-grid span{font-size:8px;letter-spacing:1.5px;color:var(--green)}
+.onsen-visitor-grid strong{font-size:11px;line-height:1.85;font-weight:500}
+.onsen-small-note{font-size:10px;line-height:1.8;color:var(--muted);margin:18px 0 0}
+.onsen-map{margin-top:25px}
+.onsen-map iframe{width:100%;height:360px;border:0;display:block}
+.onsen-map .outline-link{display:inline-block;margin-top:14px}
+.onsen-official-section{display:grid;grid-template-columns:1.1fr .9fr;gap:8%;align-items:center}
+.onsen-official-section h2{font:500 clamp(32px,4vw,47px)/1.15 'Playfair Display',serif;margin:18px 0}
+.onsen-official-section h2 em{color:var(--green)}
+.onsen-official-section p{font-size:11px;line-height:1.95;color:#68736d}
+.onsen-back{text-align:center;padding-top:35px}
+@media(max-width:850px){
+ .onsen-page-hero{height:540px}.onsen-page-hero h1{font-size:58px}
+ .onsen-intro{grid-template-columns:1fr;gap:23px;padding:75px 0}
+ .onsen-experience-grid{grid-template-columns:1fr}.onsen-experience-card{min-height:260px}
+ .onsen-directory-section{padding:75px 0}
+ .onsen-directory-overview{grid-template-columns:1fr;gap:15px;padding:20px}
+ .onsen-overview-total{border-right:0;border-bottom:1px solid var(--line);padding-bottom:12px}
+ .onsen-prefecture-counts{grid-template-columns:repeat(4,1fr)}
+ .onsen-filter-panel{padding:22px 18px}.onsen-filter-selects{grid-template-columns:1fr}
+ .onsen-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .onsen-card-image{height:170px}.onsen-card-copy{padding:15px}.onsen-card-copy h2{font-size:20px}
+ .onsen-guide-notes{padding:75px 0}.onsen-guide-notes-grid{grid-template-columns:1fr;gap:25px}
+ .onsen-detail-hero{min-height:480px}.onsen-detail-lead{grid-template-columns:1fr;gap:25px;padding:55px 0 40px}
+ .onsen-facility-grid{grid-template-columns:1fr}.onsen-official-section{grid-template-columns:1fr;gap:25px}
+}
+@media(max-width:480px){
+ .onsen-prefecture-counts{grid-template-columns:repeat(2,1fr)}.onsen-grid{grid-template-columns:1fr}
+ .onsen-card-image{height:220px}.onsen-card-copy>p{min-height:auto}
+ .onsen-results-row{align-items:flex-start;gap:8px;flex-direction:column}
+ .onsen-page-hero h1{font-size:48px}.onsen-page-hero{height:490px}
+ .onsen-visitor-grid{grid-template-columns:1fr;padding:20px}.onsen-map iframe{height:270px}
+ .onsen-status-line{flex-direction:column;align-items:flex-start;gap:6px}
+}

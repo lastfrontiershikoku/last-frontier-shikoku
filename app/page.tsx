@@ -116,8 +116,8 @@ export default function Home() {
         <div className="onsen-copy">
           <div className="section-label">05 — THE ONSEN FILE</div>
           <h2>Find your<br /><em>own hot spring.</em></h2>
-          <p>湯の個性、泉質、景色、入り心地。温泉を深く知るためのフィールドガイド。</p>
-          <Link href="/places?category=温泉" className="light-link">DISCOVER ONSEN <b>↗</b></Link>
+          <p>四国4県の温泉郷、秘湯、日帰り温泉を、泉質・景色・湯めぐりの楽しみから探す。10の温泉ガイドを掲載。</p>
+          <Link href="/onsen" className="light-link">EXPLORE ONSEN <b>↗</b></Link>
           <span className="section-label image-credit-inline">PHOTO: IYOKANNET / DOGO ONSEN HONKAN</span>
         </div>
       </section>
