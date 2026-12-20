@@ -10,68 +10,47 @@ Built with Next.js App Router, React, TypeScript and CSS.
 - Place directory with category and keyword filtering
 - Restaurant directory at /food
 - Restaurant feature article at /food/yamadaya
+- Photo credits and image-use notes at /photo-credits
+- Official Shikoku tourism-library photography with source attribution
 - Restaurant filters by prefecture, cuisine and keyword
 - Meal budget estimator and local-storage favorites
 - Place detail pages and trip-planning landing page
 - Editorial status and information-check date shown on restaurant articles
-- Sample editorial data stored in data/places.ts and data/restaurants.ts
 - GitHub Actions build check on pushes and pull requests to main
 
-## Requirements
+## Official photo sources and usage reporting
 
-- Node.js 20 LTS recommended
-- npm
+Photos are sourced from official tourism and regional photo libraries. Their conditions vary by provider:
+
+- Tokushima / Awa Navi: free use for tourism-promotion purposes that contribute to Tokushima tourism. Follow the gallery use rules and send the published page URL or other publication evidence to the contact listed by Awa Navi after publication.
+- Kagawa / My-Kagawa: provided to promote Kagawa tourism. Do not sell or redistribute image files, use them to advertise paid products, or edit them in ways that materially damage the subject. Credit the Kagawa Tourism Association where possible.
+- Ehime / Iyokannet: the selected items are marked as application-not-required, but use is limited to promoting Ehime tourism. Send a copy of the published work to the Ehime Local Promotion Association.
+- Kochi / Tosa Reihoku: selected regional imagery is provided for PR of Tosa Reihoku. Do not sell, transfer, repurpose or redistribute the image, and do not distort its original meaning.
+- Kochi / Shimanto River and Katsuo Tataki: the Kochi Tourism Convention Association's photo library requires a separate application for each use. Those photos remain unpublished pending permission.
+
+Review full provider terms linked from /photo-credits before changing photo placement, republishing or reusing images outside this website. This repository does not grant third-party photo rights.
+
+## Editorial and image policy
+
+The image shown on the Yamadaya article is an official Kagawa Tourism Association image of Sanuki udon, not a photograph of Yamadaya or its specific dishes. The garden image in that article is Ritsurin Garden, not Yamadaya's own property. The Kochi prefecture image represents Tosa Reihoku / Yoshino River and is not described as the Shimanto River.
+
+Replace regional reference photos with location-specific approved images when permissions become available. Never describe illustrative or regional reference photographs as first-hand venue photographs.
+
+## Add or edit restaurant data
+
+Edit data/restaurants.ts. Restaurant directory cards and the individual restaurant page use the shared data source. Before publishing, verify prices, opening hours, reservation rules, transport details and booking links.
+
+The Yamadaya article currently displays an editorial field-review-pending notice. It must not be presented as a first-hand review until an editor has visited and recorded the meal, service, wait time and accessibility.
 
 ## Run locally
 
     npm install
     npm run dev
 
-Open http://localhost:3000.
-
 ## Production build
 
     npm run build
     npm run start
-
-## Project structure
-
-    app/
-      layout.tsx
-      page.tsx
-      globals.css
-      food/page.tsx
-      food/yamadaya/page.tsx
-      places/page.tsx
-      places/[slug]/page.tsx
-      plan/page.tsx
-    components/
-      SiteHeader.tsx
-      PlaceCard.tsx
-      RestaurantCard.tsx
-      FoodDirectory.tsx
-      RestaurantTools.tsx
-    data/
-      places.ts
-      restaurants.ts
-    .github/workflows/
-      ci.yml
-
-## Add or edit restaurant data
-
-Edit data/restaurants.ts. Restaurant directory cards and the individual restaurant page use the shared data source. Before publishing, verify all editorial facts such as prices, opening hours, reservation rules, transport details and booking links.
-
-The Yamadaya article currently displays an editorial field-review-pending notice. It must not be presented as a first-hand review until an editor has visited and recorded the meal, service, wait time and accessibility.
-
-## Deployment
-
-The project can be deployed to Vercel by connecting this GitHub repository. The default Next.js build settings are sufficient. Every push to the connected production branch can trigger a new deployment.
-
-## Editorial and image policy
-
-Replace illustrative Unsplash images with original, licensed or otherwise authorized photographs before presenting them as photographs of a specific venue. Clearly distinguish official information, independently verified facts and first-hand editorial observations.
-
-The restaurant budget calculator and favorite control work in the browser. Favorites are stored locally in the visitor's browser and are not synced across devices or accounts.
 
 ## Current limitations
 
