@@ -30,7 +30,7 @@ export default function OnsenDetailPage({params}:PageProps){
    </div>
    {onsen.facilities&&onsen.facilities.length>0&&<section className="onsen-section">
     <div className="section-label">02 — THE PUBLIC BATHHOUSES</div><div className="section-heading"><h2>Three ways to <em>bathe.</em></h2><p>DOUGO PUBLIC BATHS</p></div>
-    <div className="onsen-facility-grid">{onsen.facilities.map(f=><article className="onsen-facility-card" key={f.name}><span className="eyebrow">PUBLIC BATH / MATSuyama</span><h3>{f.name}</h3><p>{f.hours}</p><strong>{f.fee}</strong>{f.notes&&<small>{f.notes}</small>}</article>)}</div>
+    <div className="onsen-facility-grid">{onsen.facilities.map(f=><article className="onsen-facility-card" key={f.name}><span className="eyebrow">PUBLIC BATH / DOGO</span><h3>{f.name}</h3><p>{f.hours}</p><strong>{f.fee}</strong>{f.notes&&<small>{f.notes}</small>}</article>)}</div>
    </section>}
    <section className="onsen-section">
     <div className="section-label">03 — PLAN YOUR VISIT</div><div className="section-heading"><h2>Before <em>you soak.</em></h2><p>VISITOR INFORMATION / CHECK BEFORE GOING</p></div>
