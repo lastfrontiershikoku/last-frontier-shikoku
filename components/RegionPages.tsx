@@ -4,10 +4,9 @@ import InteractiveShikokuMap from "./InteractiveShikokuMap";
 import {prefectureProfiles,municipalities,getPrefecture,getMunicipalityDescription} from "../data/regions";
 import {restaurants} from "../data/restaurants";
 import {onsens} from "../data/onsen";
-import {places} from "../data/places";
-import {themes} from "../data/themes";
 import type {Locale} from "../data/messages";
 import {getCategoryArticles} from "../data/categories";
+import RegionalEditorial from "./RegionalEditorial";
 
 const prefixFor=(locale?:Locale)=>locale?"/"+locale:"";
 const regionalTranslations:Record<string,{taglineEn:string;taglineKo:string;landscapeEn:string;cultureEn:string;foodEn:string;tipEn:string;landscapeKo:string;cultureKo:string;foodKo:string;tipKo:string}>={
@@ -34,17 +33,13 @@ export function RegionDirectory({locale}:{locale?:Locale}){
 export function PrefecturePage({slug,locale}:{slug:string;locale?:Locale}){
  const p=getPrefecture(slug);if(!p)notFound();
  const municipal=municipalities.filter(m=>m.prefectureSlug===p.slug);
- const relatedRestaurants=restaurants.filter(x=>x.prefecture.replace("県","")===p.name.replace("県",""));
- const relatedOnsens=onsens.filter(x=>x.prefecture.replace("県","")===p.name.replace("県",""));
- const relatedPlaces=places.filter(x=>x.area.includes(p.name.replace("県","")));
- const relatedThemes=themes.filter(x=>x.prefecture.includes(p.name.replace("県","")));
  const prefix=prefixFor(locale);
  return <main className="listing-page region-prefecture-page"><header className={"region-hero "+p.slug}><div className="section-wrap"><Link href={prefix+"/regions"} className="back-link">← {copy(locale,"四国の地域ガイド","ALL REGIONS","전체 지역")}</Link><span className="section-label">{p.englishName} / PREFECTURE</span><h1>{p.name}<em>{p.englishName}</em></h1><p>{locale==="en"?regionalTranslations[p.slug].taglineEn:locale==="ko"?regionalTranslations[p.slug].taglineKo:p.description}</p><div className="region-hero-count"><span>{municipal.length.toString().padStart(2,"0")}</span> MUNICIPALITIES</div></div></header>
  <div className="section-wrap region-page-body">
   <div className="region-story-grid"><section><span className="section-label">01 / THE LANDSCAPE</span><h2>{copy(locale,"土地の表情","LANDSCAPE","풍경")}</h2><p>{locale==="en"?regionalTranslations[p.slug].landscapeEn:locale==="ko"?regionalTranslations[p.slug].landscapeKo:p.landscape}</p></section><section><span className="section-label">02 / CULTURE & FOOD</span><h2>{copy(locale,"文化と食","CULTURE & FOOD","문화와 음식")}</h2><p>{locale==="en"?regionalTranslations[p.slug].cultureEn+" "+regionalTranslations[p.slug].foodEn:locale==="ko"?regionalTranslations[p.slug].cultureKo+" "+regionalTranslations[p.slug].foodKo:p.culture+" "+p.food}</p></section><section><span className="section-label">03 / TRAVEL NOTES</span><h2>{copy(locale,"旅のヒント","TRAVEL NOTES","여행 팁")}</h2><p>{locale==="en"?regionalTranslations[p.slug].tipEn:locale==="ko"?regionalTranslations[p.slug].tipKo:p.travelTip}</p></section></div>
   <InteractiveShikokuMap locale={locale||"ja"} selectedPrefecture={p.slug} articles={getCategoryArticles()}/>
   <section className="municipality-listing"><div className="section-heading"><div><span className="section-label">ALL MUNICIPALITIES / {p.englishName}</span><h2>{copy(locale,"市町村から探す","Explore local areas.","시정촌별로 찾기")}</h2></div><p>{municipal.length} MUNICIPALITIES</p></div><div className="municipality-grid">{municipal.map(m=><Link href={prefix+"/regions/"+p.slug+"/"+m.code} key={m.code}><span>{m.code}</span><strong>{m.name}</strong><b>↗</b></Link>)}</div></section>
-  <section className="region-content-summary"><span className="section-label">FIELD GUIDE / ARTICLES</span><h2>{copy(locale,"この県の記事","Stories from this prefecture","이 현의 기사")}</h2><p>{copy(locale,"食、温泉、観光スポット、特集記事を県別にまとめています。","Browse local food, hot springs, places and editorial features.","음식, 온천, 관광지, 특집 기사를 현별로 모았습니다.")}</p><div className="region-summary-stats"><Link href={prefix+"/categories/food"}><strong>{relatedRestaurants.length}</strong><span>FOOD & CAFÉS</span></Link><Link href={prefix+"/categories/onsen"}><strong>{relatedOnsens.length}</strong><span>ONSEN</span></Link><Link href={prefix+"/categories/nature"}><strong>{relatedPlaces.length}</strong><span>PLACES</span></Link><Link href={prefix+"/categories/culture"}><strong>{relatedThemes.length}</strong><span>FEATURES</span></Link></div><Link href={prefix+"/categories"} className="outline-link">{copy(locale,"カテゴリーから記事を探す","BROWSE ALL CATEGORIES","카테고리별 기사 보기")} ↗</Link></section>
+  <RegionalEditorial prefectureSlug={p.slug} locale={locale||"ja"}/>
  </div></main>;
 }
 export function MunicipalityPage({prefectureSlug,code,locale}:{prefectureSlug:string;code:string;locale?:Locale}){
