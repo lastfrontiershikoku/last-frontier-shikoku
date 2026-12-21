@@ -4,6 +4,7 @@ import Link from "next/link";
 import PlaceCard from "../components/PlaceCard";
 import { places } from "../data/places";
 import { HomeThemeShowcase } from "../components/EditorialIllustrations";
+import { photoAssets } from "../data/photoAssets";
 
 const prefectures = [
   {
@@ -61,6 +62,31 @@ export default function Home() {
             <p>四国。瀬戸内海と太平洋に囲まれ、深い山々、清らかな川、歴史ある温泉街、そして土地に根付いた食文化が息づく場所。まだ知られていない日本の魅力を、ひとつずつ巡ります。</p>
             <Link href="#explore" className="text-link">MEET SHIKOKU <b>↗</b></Link>
           </div>
+        </div>
+      </section>
+
+      <section className="home-photo-gallery section-wrap" aria-label="四国の風景と食の写真">
+        <div className="home-photo-gallery-heading">
+          <div><span className="section-label">A VISUAL JOURNEY / SHIKOKU</span><h2>Sea, land & <em>local stories.</em></h2></div>
+          <p>海を渡り、山を越え、土地の味に出会う。<br/>四国の旅を写真から始めよう。</p>
+        </div>
+        <div className="home-photo-grid">
+          <figure className="home-photo-tile home-photo-tile-wide">
+            <img src={photoAssets.setouchi.src} alt={photoAssets.setouchi.alt} loading="lazy"/>
+            <figcaption><span>01 / SETOUCHI</span><strong>瀬戸内の島々を渡る。</strong><small>{photoAssets.setouchi.credit}</small></figcaption>
+          </figure>
+          <figure className="home-photo-tile">
+            <img src={photoAssets.udon.src} alt={photoAssets.udon.alt} loading="lazy"/>
+            <figcaption><span>02 / FOOD</span><strong>うどんのある風景。</strong><small>{photoAssets.udon.credit} · イメージ写真</small></figcaption>
+          </figure>
+          <figure className="home-photo-tile">
+            <img src={photoAssets.shikokuKarst.src} alt={photoAssets.shikokuKarst.alt} loading="lazy"/>
+            <figcaption><span>03 / NATURE</span><strong>山の稜線をたどる。</strong><small>{photoAssets.shikokuKarst.credit}</small></figcaption>
+          </figure>
+          <figure className="home-photo-tile home-photo-tile-wide">
+            <img src={photoAssets.cafe.src} alt={photoAssets.cafe.alt} loading="lazy"/>
+            <figcaption><span>04 / CAFÉ TIME</span><strong>旅の途中に、ひと休み。</strong><small>{photoAssets.cafe.credit} · イメージ写真</small></figcaption>
+          </figure>
         </div>
       </section>
 

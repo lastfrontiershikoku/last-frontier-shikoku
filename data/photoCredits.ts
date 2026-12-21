@@ -87,4 +87,12 @@ export const photoCredits = [
     terms: "写真の使用ごとに事前申請・許可が必要です。申請が完了し、ダウンロードURLが提供されるまで掲載していません。許可後も、指定クレジットの表示と成果品の提出が必要です。",
     status: "申請・許諾待ち"
   }
+  {
+    place: "和定食のイメージ / JAPANESE FOOD",
+    photo: "Japanese Set Meal with Grilled Fish and Rice",
+    credit: "PAKUTASO / sawataro",
+    source: "https://www.pakutaso.com/en/20150959245post-5980.html",
+    terms: "和定食の参考イメージ写真です。四国の特定店舗や実際の提供メニューを撮影したものではありません。PAKUTASOの利用規約に従い、素材自体の販売・再配布は行いません。",
+    status: "無料・商用利用可（イメージ写真）"
+  },
 ] as const;
