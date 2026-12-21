@@ -22,7 +22,7 @@ const copy = {
     islandKicker: "ISLAND ENCYCLOPEDIA / SHIKOKU",
     islandTitle: "四国の島々",
     islandLead: "瀬戸内海に浮かぶ島々から、太平洋側の離島まで。四国4県の公的な離島資料・主要島資料をもとに、島名と所在自治体をまとめた島旅ディレクトリです。",
-    islandSearch: "島名・市町村・諸島名で検索",
+    searchIsland: "島名・市町村・諸島名で検索",
     islandCount: "掲載島・島嶼",
     sources: "資料・公式案内",
     official: "公式情報",
