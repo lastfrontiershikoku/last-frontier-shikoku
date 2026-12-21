@@ -6,10 +6,12 @@ import {restaurants} from "../../../data/restaurants";
 import {onsens} from "../../../data/onsen";
 import {ThemeIllustration} from "../../../components/EditorialIllustrations";
 export function generateStaticParams(){return themes.map(item=>({slug:item.slug}));}
-export function generateMetadata({params}:{params:{slug:string}}):Metadata{
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
+ const {slug}=await params;
  const item=themes.find(theme=>theme.slug===slug);return item?{title:item.title+" | THE LAST FRONTIER SHIKOKU",description:item.excerpt}:{title:"Feature not found"};
 }
-export default function ThemeArticlePage({params}:{params:{slug:string}}){
+export default async function ThemeArticlePage({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params;
  const item=themes.find(theme=>theme.slug===slug);if(!item)notFound();
  const relatedRestaurants=restaurants.filter(r=>item.relatedVenues.includes(r.slug));
  const relatedOnsens=onsens.filter(o=>item.relatedOnsens.includes(o.slug));
