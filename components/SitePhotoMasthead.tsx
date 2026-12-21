@@ -51,7 +51,7 @@ function localizedPhotoNote(key:PhotoAssetKey,locale:string,fallback:string){
 export default function SitePhotoMasthead(){
  const pathname=usePathname()||"/";
  const cleanPath=pathname.replace(/\/$/,"")||"/";
- if(cleanPath==="/"||cleanPath==="/en"||cleanPath==="/ko"||cleanPath==="/onsen"||cleanPath==="/en/onsen"||cleanPath==="/ko/onsen")return null;
+ if(cleanPath==="/"||cleanPath==="/en"||cleanPath==="/ko"||cleanPath==="/onsen")return null;
  const {key,copy}=resolvePhoto(cleanPath),asset=photoAssets[key];
  const first=cleanPath.split("/")[1];
  const locale=first==="en"||first==="ko"?first:"ja";
