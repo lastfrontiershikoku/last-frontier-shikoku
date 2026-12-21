@@ -5,15 +5,22 @@ export default function SiteFooter(){
  const pathname=usePathname()||"/";
  const first=pathname.split("/")[1];
  const locale=first==="en"||first==="ko"?first:"ja";
- const photoPath=locale==="ja"?"/photo-credits":"/"+locale+"/photo-credits";
+ const path=(value:string)=>locale==="ja"?value:"/"+locale+value;
+ const labels=locale==="ja"?{about:"ABOUT",contact:"CONTACT",privacy:"PRIVACY POLICY"}:locale==="ko"?{about:"사이트 소개",contact:"문의",privacy:"개인정보 처리방침"}:{about:"ABOUT",contact:"CONTACT",privacy:"PRIVACY POLICY"};
  return <footer className="footer">
   <div className="footer-brand">THE LAST FRONTIER <span>SHIKOKU</span></div>
   <p>THE JAPAN YOU HAVEN’T DISCOVERED.</p>
-  <div className="footer-directory-links"><Link href={locale==="ja"?"/regions":"/"+locale+"/regions"}>REGIONS ↗</Link><Link href={locale==="ja"?"/categories":"/"+locale+"/categories"}>CATEGORIES ↗</Link></div>
+  <div className="footer-directory-links">
+   <Link href={path("/regions")}>REGIONS ↗</Link>
+   <Link href={path("/categories")}>CATEGORIES ↗</Link>
+   <Link href={path("/about")}>{labels.about} ↗</Link>
+   <Link href={path("/contact")}>{labels.contact} ↗</Link>
+   <Link href={path("/privacy-policy")}>{labels.privacy} ↗</Link>
+  </div>
   <div className="footer-bottom">
    <span>© 2026 THE LAST FRONTIER SHIKOKU</span>
    <span>AN INDEPENDENT TRAVEL & CULTURE JOURNAL</span>
-   <Link href={photoPath}>PHOTO CREDITS & USAGE NOTES ↗</Link>
+   <Link href={path("/photo-credits")}>PHOTO CREDITS & USAGE NOTES ↗</Link>
   </div>
  </footer>;
 }
