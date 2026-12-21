@@ -32,7 +32,7 @@ export default function InteractiveShikokuMap({locale,selectedPrefecture,selecte
  const text=(ja:string,en:string,ko:string)=>locale==="en"?en:locale==="ko"?ko:ja;
  const choosePrefecture=(slug:string)=>{setActive(slug);setActiveMunicipalityCode("");};
  const chooseMunicipality=(m:typeof municipalBoundaries[number])=>{setActive(m.prefectureSlug);setActiveMunicipalityCode(m.code);setHovered(m.name);};
- const articleCards=(items:GuideArticle[])=>items.slice(0,8).map(a=><Link key={a.id} href={prefix+a.href} className="map-article-result"><span className="map-article-meta">{a.type} · {categoryLabel(a.category,locale)}</span><strong>{a.title}</strong><small>{a.area||a.prefecture}</small><b>↗</b></Link>);
+ const articleCards=(items:GuideArticle[])=>items.slice(0,8).map(a=><Link key={a.id} href={prefix+a.href} className="map-article-result"><span className="map-article-meta"><i>{a.type}</i><em>{categoryLabel(a.category,locale)}</em></span><strong>{a.title}</strong><span className="map-article-foot"><small>{a.area||a.prefecture}</small><b aria-hidden="true">↗</b></span></Link>);
  return <section className="regional-map-section">
   <div className="regional-map-heading"><div><span className="section-label">THE ISLAND / 95 MUNICIPALITIES</span><h2>{text("Map your Shikoku.","Explore the map.","지도로 시코쿠 둘러보기")}</h2><p>{text("地図の市町村を選ぶと、その地域の記事を検索できます。県全体から探すこともできます。","Select a municipality to find local stories, or search across a whole prefecture.","시정촌을 선택해 지역 기사를 찾거나 현 전체에서 검색할 수 있습니다.")}</p></div><span className="regional-map-count">04 PREFECTURES / 95 MUNICIPALITIES</span></div>
   <div className="regional-map-layout">
