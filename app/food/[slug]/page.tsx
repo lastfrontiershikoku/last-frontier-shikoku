@@ -5,6 +5,7 @@ import { restaurants } from "../../../data/restaurants";
 import RestaurantTools from "../../../components/RestaurantTools";
 import InstagramPosts from "../../../components/InstagramPosts";
 import UdonProfileSection from "../../../components/UdonProfile";
+import FoodVisualProfile from "../../../components/FoodVisualProfile";
 
 type PageProps = { params: { slug: string } };
 
@@ -43,6 +44,8 @@ export default function RestaurantDetailPage({ params }: PageProps) {
           <div><div className="section-label">01 — THE {isCafe ? "CAFE" : "RESTAURANT"}</div><h2>Discover <em>{restaurant.prefecture}.</em></h2><p>{restaurant.description}</p><div className="restaurant-taxonomy"><span>{restaurant.category}</span><span>{restaurant.foodGroup}</span><span>{restaurant.area}</span></div></div>
           <aside className="restaurant-score-card"><span className="section-label">LAST FRONTIER REVIEW</span><strong>FIELD REVIEW<br />PENDING</strong><p>現地での実食・接客・待ち時間の取材が完了するまで、編集部評価は掲載しません。</p></aside>
         </section>
+
+        <FoodVisualProfile restaurant={restaurant} />
 
         <section className="restaurant-section">
           <div className="section-label">02 — MENU & LOCAL SPECIALTIES</div><div className="section-heading"><h2>What to <em>try.</em></h2><p>MENU GUIDE / PRICE REFERENCE</p></div>

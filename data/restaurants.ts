@@ -722,7 +722,187 @@ const featureMap: Record<string, string[]> = {
   "katsuo-bune-tataki-dojo":["ランチ","郷土料理","魚介・海鮮","体験あり","家族・グループ","駐車場あり"]
 };
 
-export const restaurants: Restaurant[] = [...baseRestaurants, ...cafeRestaurants].map((restaurant) => ({
+
+type AdditionalVenueSeed = {
+  slug:string; name:string; englishName:string; prefecture:string; area:string;
+  venueType:"restaurant"|"cafe"; category:string; foodGroup:string; description:string;
+  signatureDishes:string[]; address:string; phone:string; officialUrl:string; officialInfoUrl:string;
+  menuUrl:string; instagramUrl:string; hours:string[]; closed:string; parking:string; seats:string;
+  reservation:string; access:string; priceGuide:string; menu:RestaurantMenuItem[]; features:string[]; tags:string[];
+};
+function makeAdditionalVenue(input:AdditionalVenueSeed):Restaurant {
+  return {
+    ...input, image:"", imageNote:"店舗写真の掲載条件・許諾を確認できていないため、現時点では写真を掲載していません。",
+    imageCredit:"", imageSourceUrl:"",
+    mapUrl:"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(input.name+" "+input.address),
+    instagramPosts:[], lastVerified:"2026-12-21", editorialStatus:"field-review-pending"
+  };
+}
+const additionalVenues:Restaurant[]=[
+ makeAdditionalVenue({
+  slug:"oboke-mannaka-restaurant",name:"レストラン 大歩危峡まんなか",englishName:"RESTAURANT OBOKEKYO MANNAKA",
+  prefecture:"徳島",area:"三好市・大歩危峡",venueType:"restaurant",category:"祖谷そば・川魚料理",foodGroup:"郷土料理・川魚",
+  description:"大歩危峡の遊覧船乗り場に隣接するレストラン。窓の外に吉野川の渓谷を眺めながら、地元の川魚料理や祖谷そばなど、山と川の食文化を取り入れた食事を楽しめます。遊覧船や道の駅・土産店と合わせて立ち寄りやすい一軒です。",
+  signatureDishes:["祖谷そば","川魚の塩焼き","地元食材を使った定食"],
+  address:"〒779-5451 徳島県三好市山城町西宇1520",phone:"0883-84-1211",
+  officialUrl:"https://mannaka.co.jp/restaurant/",officialInfoUrl:"https://mannaka.co.jp/restaurant/",menuUrl:"https://mannaka.co.jp/restaurant/",instagramUrl:"",
+  hours:["9:00〜17:00（料理のラストオーダー16:00。天候・設備等により変更の場合あり）"],
+  closed:"通常の営業案内に加え、天候・設備状況による臨時変更があります。訪問当日に公式案内をご確認ください。",
+  parking:"遊覧船・土産店と共用の駐車場あり。",seats:"席数は公式案内で未確認。",reservation:"予約条件は施設へ直接ご確認ください。",
+  access:"JR大歩危駅から車で約5分。大歩危峡観光の立ち寄り拠点に隣接。",
+  priceGuide:"メニュー・価格は季節や仕入れで変更される場合があります。店頭・公式案内でご確認ください。",
+  menu:[
+   {id:"mannaka-iya-soba",name:"祖谷そば",description:"祖谷地方で親しまれる、そばの風味を楽しむ郷土の麺料理。",category:"郷土料理"},
+   {id:"mannaka-river-fish",name:"川魚の塩焼き",description:"吉野川流域の食文化を感じる川魚料理。魚種や提供状況は季節・仕入れによります。",category:"川魚"},
+   {id:"mannaka-local-set",name:"地元食材の定食",description:"地元食材を使った食事メニュー。内容は当日のメニューをご確認ください。",category:"定食"}
+  ],
+  features:["ランチ","郷土料理","魚介・海鮮","観光途中","家族・グループ","駐車場あり"],
+  tags:["徳島グルメ","大歩危峡","祖谷そば","川魚","渓谷ビュー"]
+ }),
+ makeAdditionalVenue({
+  slug:"hidekura-nibankan",name:"珈琲日出蔵 二番館",englishName:"COFFEE HIDEKURA NIBANKAN",
+  prefecture:"徳島",area:"徳島市・佐古",venueType:"cafe",category:"自家焙煎コーヒー・喫茶",foodGroup:"コーヒー・喫茶",
+  description:"JR佐古駅近くにある、日出蔵グループの喫茶店。スペシャルティコーヒーを自家焙煎し、一杯ずつハンドドリップで提供。食事メニューや手づくりスイーツもそろい、モーニングから午後のカフェタイムまで幅広く利用できます。",
+  signatureDishes:["自家焙煎スペシャルティコーヒー","ハンドドリップコーヒー","手づくりフード＆スイーツ"],
+  address:"〒770-0011 徳島県徳島市北佐古一番町58-1",phone:"088-677-8080",
+  officialUrl:"https://hidekura-group.co.jp/cafe/",officialInfoUrl:"https://hidekura-group.co.jp/about/",menuUrl:"https://hidekura-group.co.jp/cafe/",instagramUrl:"https://www.instagram.com/hidekuraofficial/",
+  hours:["月〜金・祝：10:00〜18:00（フード・ドリンクL.O.17:30）","土・日：9:00〜18:00（フード・ドリンクL.O.17:30）"],
+  closed:"水曜日（祝日の場合は営業し、翌日振替休業の案内）。最新情報は公式サイトをご確認ください。",
+  parking:"40台。",seats:"83席（公式案内）。",reservation:"予約の可否・条件は店舗へ直接ご確認ください。",
+  access:"JR徳島線・佐古駅から徒歩約1分。",
+  priceGuide:"公式サイトに掲載されたメニューを紹介しています。価格は改定される場合があるため、店頭・公式メニューでご確認ください。",
+  menu:[
+   {id:"hidekura-specialty",name:"スペシャルティコーヒー",description:"スペシャルティコーヒー豆を丁寧に自家焙煎し、ハンドドリップで提供。",category:"コーヒー"},
+   {id:"hidekura-morning",name:"モーニングメニュー",description:"朝の時間帯に楽しめるセットメニュー。内容は店舗の最新メニューをご確認ください。",category:"モーニング"},
+   {id:"hidekura-food",name:"食事メニュー",description:"丼もの・トースト・パスタなど、喫茶と食事の両方に対応したフードメニュー。",category:"食事"},
+   {id:"hidekura-sweets",name:"手づくりスイーツ",description:"自家製スイーツを中心としたデザート。季節や当日の品ぞろえは店舗へご確認ください。",category:"スイーツ"}
+  ],
+  features:["朝食・モーニング","ランチ","カフェタイム","スイーツ","駅近","駐車場あり"],
+  tags:["徳島カフェ","佐古駅","スペシャルティコーヒー","自家焙煎","モーニング"]
+ }),
+ makeAdditionalVenue({
+  slug:"jakoya-takamatsu",name:"海鮮食堂 じゃこや",englishName:"JAKOYA SEAFOOD DINING",
+  prefecture:"香川",area:"高松市・牟礼",venueType:"restaurant",category:"瀬戸内海鮮・定食",foodGroup:"魚介・海鮮料理",
+  description:"道の駅「源平の里むれ」にある海鮮食堂。瀬戸内海の魚介を中心に、刺身や丼、小鉢を組み合わせた食事を提供しています。地元の食材を家庭的な料理で味わえる、ドライブ途中にも立ち寄りやすい店です。",
+  signatureDishes:["ハマチづけ丼","刺身・魚介の定食","日替わりの魚料理"],
+  address:"〒761-0123 香川県高松市牟礼町原631-7 道の駅 源平の里むれ内",phone:"087-845-6080",
+  officialUrl:"https://www.genpei-mure.jp/pages/23/",officialInfoUrl:"https://sanukinoshoku.jp/restaurant/海鮮食堂じゃこや/",menuUrl:"https://sanukinoshoku.jp/restaurant/海鮮食堂じゃこや/",instagramUrl:"",
+  hours:["11:00〜14:00（土・日・祝は15:00までの案内）"],
+  closed:"道の駅・店舗の休業案内をご確認ください。案内媒体により定休日表記に差があるため、来店前の確認をおすすめします。",
+  parking:"道の駅の駐車場を利用。",seats:"約90席（掲載案内）。",reservation:"予約不可の案内。",access:"ことでん志度線・房前駅から徒歩圏。車では高松東IC・志度IC方面からアクセス。",
+  priceGuide:"価格は改定される場合があります。最新のメニュー・価格は店舗でご確認ください。",
+  menu:[
+   {id:"jakoya-hamachi-zuke",name:"ハマチづけ丼",description:"醤油ベースのタレに漬けたハマチを主役にした丼。",category:"海鮮丼"},
+   {id:"jakoya-sashimi",name:"刺身定食",description:"瀬戸内の魚介を中心とする刺身とご飯を楽しむ定食。",category:"定食"},
+   {id:"jakoya-seasonal",name:"日替わり魚料理",description:"その日の仕入れや季節に合わせた魚料理。",category:"魚料理"}
+  ],
+  features:["ランチ","郷土料理","魚介・海鮮","ひとり利用","家族・グループ","駐車場あり","観光途中"],
+  tags:["香川グルメ","瀬戸内海鮮","ハマチづけ丼","道の駅","高松"]
+ }),
+ makeAdditionalVenue({
+  slug:"tako-no-makura",name:"珈琲とおやつ タコのまくら",englishName:"TAKO NO MAKURA",
+  prefecture:"香川",area:"小豆島・池田",venueType:"cafe",category:"自家焙煎コーヒー・古民家カフェ",foodGroup:"コーヒー・焼き菓子",
+  description:"小豆島の海辺に建つ、古民家を改装した小さなカフェ。店主が手廻し焙煎機で焙煎するコーヒーと、素材にこだわった手づくりのおやつが楽しめます。季節によって営業形態が変わり、夏はかき氷を中心に営業します。",
+  signatureDishes:["手廻し焙煎コーヒー","自家製のおやつ・焼き菓子","夏季のかき氷"],
+  address:"〒761-4301 香川県小豆郡小豆島町池田1336",phone:"0879-62-9511",
+  officialUrl:"https://takomaku88.com/",officialInfoUrl:"https://takomaku88.com/",menuUrl:"https://takomaku88.com/",instagramUrl:"",
+  hours:["7〜9月：水・木・金・土 11:00〜16:30（L.O.16:00）","10〜6月：月内の営業週が限られるため、公式Instagramで当月の営業日をご確認ください。"],
+  closed:"固定の週休ではありません。10〜6月は月ごとに営業日が変わります。公式Instagramの営業カレンダーをご確認ください。",
+  parking:"駐車場の利用条件は店舗へご確認ください。",seats:"公式案内をご確認ください。",reservation:"予約条件は公式案内をご確認ください。",
+  access:"小豆島町池田。島内の移動手段・バス時刻は事前確認をおすすめします。",
+  priceGuide:"提供内容は季節により変わります。価格は店頭・公式案内でご確認ください。",
+  menu:[
+   {id:"tako-coffee",name:"手廻し焙煎コーヒー",description:"店主が手廻し焙煎機で焙煎するコーヒー。",category:"コーヒー"},
+   {id:"tako-homemade",name:"手づくりのおやつ",description:"素材にこだわって作るケーキや焼き菓子。提供時期は営業案内をご確認ください。",category:"スイーツ"},
+   {id:"tako-shaved-ice",name:"かき氷",description:"夏季（7〜9月）はかき氷を中心とした営業形態。",category:"夏季限定"}
+  ],
+  features:["カフェタイム","スイーツ","季節限定","海辺・島","テイクアウト"],
+  tags:["小豆島カフェ","古民家カフェ","自家焙煎","手づくりおやつ","かき氷"]
+ }),
+ makeAdditionalVenue({
+  slug:"taimeshi-maki-matsuyama",name:"鯛めし 槇 松山店",englishName:"TAIMESHI MAKI MATSUYAMA",
+  prefecture:"愛媛",area:"松山市・湊町",venueType:"restaurant",category:"愛媛の鯛めし",foodGroup:"鯛めし・魚介料理",
+  description:"松山市駅から徒歩圏の鯛めし専門店。愛媛の鯛を主役にした郷土料理を味わえます。鯛がなくなり次第終了する時間帯があるため、ランチ・ディナーともに提供状況を事前に確認して訪ねたい一軒です。",
+  signatureDishes:["鯛めし","鯛を使った季節の料理"],
+  address:"〒790-0012 愛媛県松山市湊町5丁目4-10 村上ビル1F",phone:"089-941-8340",
+  officialUrl:"https://taimeshi-maki.com/",officialInfoUrl:"https://taimeshi-maki.com/",menuUrl:"https://taimeshi-maki.com/",instagramUrl:"",
+  hours:["昼：11:30〜14:00","夜：18:00〜（鯛がなくなり次第終了）"],
+  closed:"火曜日・不定休あり。最新の営業日は公式案内をご確認ください。",
+  parking:"専用駐車場の案内は公式サイトで確認できません。周辺の有料駐車場をご利用ください。",
+  seats:"公式案内をご確認ください。",reservation:"予約条件は店舗へ直接ご確認ください。",
+  access:"伊予鉄道・松山市駅から徒歩約1分。",
+  priceGuide:"提供内容・価格は変更される場合があります。松山店の最新案内をご確認ください。",
+  menu:[
+   {id:"maki-taimeshi",name:"鯛めし",description:"愛媛の鯛を主役にした郷土料理。盛り付け・食べ方は店舗の案内をご確認ください。",category:"郷土料理"},
+   {id:"maki-seasonal",name:"季節の鯛料理",description:"鯛の仕入れや季節に応じた料理。内容は当日のメニューをご確認ください。",category:"魚料理"}
+  ],
+  features:["ランチ","ディナー","郷土料理","魚介・海鮮","駅近"],
+  tags:["愛媛グルメ","松山","鯛めし","郷土料理","松山市駅"]
+ }),
+ makeAdditionalVenue({
+  slug:"cafe-bc-matsuyama",name:"CAFÉ BC",englishName:"CAFÉ BC",
+  prefecture:"愛媛",area:"松山市・大街道",venueType:"cafe",category:"コーヒー・モーニング",foodGroup:"カフェ・洋食",
+  description:"松山市の大街道商店街近くにあるカフェ。朝のモーニングからパスタランチ、コーヒーまで、街歩きの合間に利用しやすい一軒です。営業時間・定休日は月ごとに変動する場合があるため、公式Instagramで最新情報を確認してください。",
+  signatureDishes:["モーニングセット","パスタランチ","コーヒー"],
+  address:"〒790-0004 愛媛県松山市大街道2丁目2-20",phone:"089-945-9295",
+  officialUrl:"https://cafebc.base.ec/",officialInfoUrl:"https://cafebc.base.ec/about",menuUrl:"https://cafebc.base.ec/",instagramUrl:"",
+  hours:["9:00〜18:00","モーニング：9:00〜14:30","パスタランチ：11:30〜14:30（夏季休止の案内あり）"],
+  closed:"木曜日、金曜日（月2回不定休の案内あり）。最新の営業日は公式Instagramをご確認ください。",
+  parking:"公式案内に専用駐車場の記載なし。",seats:"公式案内をご確認ください。",reservation:"電話で席の予約を受け付ける案内があります。",
+  access:"伊予鉄道・大街道駅から徒歩圏。",
+  priceGuide:"メニュー・価格は公式オンライン案内または店頭でご確認ください。",
+  menu:[
+   {id:"cafebc-morning",name:"モーニングセット",description:"9:00〜14:30の朝食メニュー。内容は店舗の最新案内をご確認ください。",category:"モーニング"},
+   {id:"cafebc-pasta",name:"パスタランチセット",description:"11:30〜14:30に提供されるランチセット。夏季休止の案内があります。",category:"ランチ"},
+   {id:"cafebc-coffee",name:"コーヒー",description:"街歩きの休憩に楽しめるカフェドリンク。",category:"ドリンク"}
+  ],
+  features:["朝食・モーニング","ランチ","カフェタイム","駅近"],
+  tags:["松山カフェ","大街道","モーニング","パスタランチ","コーヒー"]
+ }),
+ makeAdditionalVenue({
+  slug:"nishimura-shouten-kochi",name:"市場レストラン 西村商店",englishName:"ICHIBA RESTAURANT NISHIMURA SHOTEN",
+  prefecture:"高知",area:"高知市・葛島",venueType:"restaurant",category:"土佐の鮮魚・定食",foodGroup:"鰹・海鮮料理",
+  description:"高知市葛島にある市場レストラン。県内各地の港から仕入れる鮮魚を使った刺身・鰹のたたき・海鮮丼のほか、肉料理や麺類まで定食の選択肢が豊富です。ランチと夜営業があり、当日の限定メニューも公式サイトで案内されています。",
+  signatureDishes:["刺身定食","鰹のたたき定食","海鮮丼"],
+  address:"〒781-8121 高知県高知市葛島2丁目7-20",phone:"088-855-8794",
+  officialUrl:"https://nishimurashoten-kochi.com/",officialInfoUrl:"https://nishimurashoten-kochi.com/",menuUrl:"https://nishimurashoten-kochi.com/menu/",instagramUrl:"",
+  hours:["昼：11:00〜15:00（L.O.14:30）","夜：17:30〜20:30（L.O.20:00）","土曜夜：17:30〜21:00（L.O.20:30）"],
+  closed:"火曜日の夜。臨時変更は公式案内をご確認ください。",
+  parking:"25台。",seats:"80席。",reservation:"予約条件・受付可能時間は公式お知らせをご確認ください。",
+  access:"とさでん交通・県立美術館通停留場から徒歩約2分。",
+  priceGuide:"公式メニューに税込価格が掲載されています。仕入れ・期間限定メニューにより変更されるため、最新メニューをご確認ください。",
+  menu:[
+   {id:"nishimura-sashimi",name:"お刺身定食",description:"旬の鮮魚を盛り合わせた定食。魚種は仕入れにより変わります。",category:"定食"},
+   {id:"nishimura-katsuo",name:"鰹のタタキ定食",description:"高知名物の鰹のたたきを主役にした定食。",category:"定食"},
+   {id:"nishimura-kaisen-don",name:"海鮮丼定食",description:"その日の魚介を楽しむ丼もの。",category:"丼・ごはん"},
+   {id:"nishimura-mini-tataki",name:"ミニタタキ丼定食",description:"鰹のたたきを小ぶりの丼で楽しむセット。",category:"丼・ごはん"}
+  ],
+  features:["ランチ","ディナー","郷土料理","魚介・海鮮","家族・グループ","駐車場あり"],
+  tags:["高知グルメ","市場レストラン","鮮魚","鰹のたたき","海鮮丼"]
+ }),
+ makeAdditionalVenue({
+  slug:"mephistopheles-kochi",name:"メフィストフェレス",englishName:"MEPHISTOPHELES",
+  prefecture:"高知",area:"高知市・帯屋町",venueType:"cafe",category:"喫茶・カフェ",foodGroup:"コーヒー・喫茶",
+  description:"高知市の帯屋町商店街にある現代企業社のカフェ。朝の時間帯から夜まで営業し、街なか散策や買い物の休憩に立ち寄りやすい喫茶店です。席の予約は受け付けていないため、混雑時は時間に余裕をもって訪ねましょう。",
+  signatureDishes:["コーヒー","喫茶メニュー","軽食・スイーツ"],
+  address:"〒780-0841 高知県高知市帯屋町2丁目5-23",phone:"088-823-7871",
+  officialUrl:"https://gendaikigyosha.co.jp/locations/mephistopheles/",officialInfoUrl:"https://gendaikigyosha.co.jp/locations/mephistopheles/",menuUrl:"https://gendaikigyosha.co.jp/locations/mephistopheles/",instagramUrl:"",
+  hours:["平日：9:00〜21:00（L.O.20:30）","土・日・祝：8:00〜21:00（L.O.20:30）"],
+  closed:"定休日なしの案内。臨時休業は公式案内をご確認ください。",
+  parking:"専用駐車場なし。近隣のコインパーキングをご利用ください。",seats:"公式案内をご確認ください。",reservation:"席の予約は受け付けていません。",
+  access:"高知市・帯屋町2丁目。ひろめ市場・高知城エリアからの街歩きに組み込みやすい立地。",
+  priceGuide:"メニュー・価格は店舗の公式案内・店頭でご確認ください。",
+  menu:[
+   {id:"mephis-coffee",name:"コーヒー",description:"喫茶時間の定番ドリンク。",category:"ドリンク"},
+   {id:"mephis-cafe-meal",name:"喫茶・軽食メニュー",description:"休憩や食事に利用できるカフェメニュー。内容は当日のメニューをご確認ください。",category:"軽食"},
+   {id:"mephis-sweets",name:"スイーツ",description:"カフェタイムに楽しめる甘味。提供内容は店頭でご確認ください。",category:"スイーツ"}
+  ],
+  features:["朝食・モーニング","ランチ","ディナー","カフェタイム","スイーツ","駅近","観光途中"],
+  tags:["高知カフェ","帯屋町","喫茶店","街歩き","コーヒー"]
+ })
+];
+
+export const restaurants: Restaurant[] = [...baseRestaurants, ...cafeRestaurants, ...additionalVenues].map((restaurant) => ({
   ...restaurant,
   venueType: restaurant.venueType || "restaurant",
   features: restaurant.features || featureMap[restaurant.slug] || [],

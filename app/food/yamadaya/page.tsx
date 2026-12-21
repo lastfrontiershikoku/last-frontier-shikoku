@@ -3,6 +3,7 @@ import Link from "next/link";
 import RestaurantTools from "../../../components/RestaurantTools";
 import InstagramPosts from "../../../components/InstagramPosts";
 import UdonProfileSection from "../../../components/UdonProfile";
+import FoodVisualProfile from "../../../components/FoodVisualProfile";
 import { restaurants } from "../../../data/restaurants";
 
 const restaurant = restaurants.find((item) => item.slug === "yamadaya")!;
@@ -48,6 +49,8 @@ export default function YamadayaArticle() {
             <p>現地での実食・接客・待ち時間の取材が完了するまで、編集部評価は掲載しません。</p>
           </aside>
         </div>
+
+        <FoodVisualProfile restaurant={restaurant} />
 
         <section className="restaurant-section">
           <div className="section-label">02 — WHAT TO ORDER</div>
