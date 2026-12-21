@@ -958,3 +958,42 @@
 @media(max-width:1050px){.site-header .nav{gap:12px}.site-header .nav a{font-size:8px;letter-spacing:1px}.municipality-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.category-article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:850px){.regional-map-section{padding:20px;margin:35px 0 55px}.regional-map-heading{display:block}.regional-map-count{display:block;margin-top:16px}.regional-map-layout{grid-template-columns:1fr}.regional-map-canvas{padding:13px}.regional-map-aside{min-height:0}.regional-map-municipalities>div{max-height:280px}.regional-prefecture-grid>div:last-child{grid-template-columns:repeat(2,minmax(0,1fr))}.region-hero,.municipality-hero{padding:75px 0 65px}.region-page-body{padding:45px 0 85px}.region-story-grid{grid-template-columns:1fr;gap:25px;margin-bottom:45px}.municipality-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.region-content-summary{padding:25px}.region-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.category-index-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin:35px 0 65px}.category-index-card{min-height:210px;padding:21px}.category-article-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.category-article-copy{padding:14px}.category-article-copy h3{font-size:18px}.category-article-copy p{min-height:68px}.category-detail-banner{padding:35px 25px}.footer-directory-links{margin-top:0}}
 @media(max-width:600px){.regional-map-section{padding:14px;margin:28px 0 45px}.regional-map-legend button{padding:6px 8px;font-size:8px}.regional-map-canvas{padding:10px}.shikoku-map-svg{max-height:430px}.regional-map-caption{font-size:7px}.regional-map-filter{grid-template-columns:repeat(2,minmax(0,1fr))}.regional-prefecture-grid>div:last-child{gap:8px}.region-prefecture-card{min-height:185px;padding:18px 15px}.region-prefecture-card h3{font-size:22px}.region-prefecture-card p{font-size:9px;min-height:51px}.region-prefecture-card b{font-size:7px}.region-hero h1{display:block}.region-hero h1 em{display:block;margin-top:8px}.municipality-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.municipality-grid a{grid-template-columns:35px 1fr 10px;padding:12px 8px}.municipality-grid a>strong{font-size:10px}.municipality-nearby>div{flex-direction:column}.municipality-article-grid{grid-template-columns:1fr}.category-index-grid{grid-template-columns:1fr;gap:9px}.category-index-card{min-height:175px}.category-explorer-heading{display:block}.category-explorer-heading>span{display:block;margin-top:12px}.category-search-controls{flex-direction:column;gap:10px}.category-search-controls select{min-height:35px}.category-article-grid{grid-template-columns:1fr}.category-article-art{height:95px}.category-article-copy p{min-height:0}.category-filter-bar{padding:14px}.category-detail-banner{padding:30px 20px}}
+
+/* MAP-FIRST ARTICLE SEARCH */
+.regional-map-layout{grid-template-columns:minmax(0,1.25fr) minmax(310px,.95fr);align-items:start}
+.map-search-aside{max-height:850px;overflow:auto;overscroll-behavior:contain}
+.map-selected-place{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 15px;background:#e8eee7;border-bottom:1px solid #d6ded5}
+.map-selected-place>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.map-selected-place span{font-size:7px;letter-spacing:1.3px;color:#6e7c72}
+.map-selected-place strong{font:500 20px 'Playfair Display',serif}
+.map-selected-place>a{font-size:8px;letter-spacing:.8px;white-space:nowrap;color:var(--green)}
+.map-search-controls{padding:15px;border-bottom:1px solid #e0e4dc;background:#f7f6f0}
+.map-search-controls>label{display:block;font-size:8px;letter-spacing:1.4px;color:#52645a;margin-bottom:9px}
+.map-search-controls input{display:block;width:100%;border:1px solid #d6ded5;background:#fff;padding:11px 12px;font:inherit;font-size:11px;outline:none;color:var(--ink)}
+.map-search-controls input:focus{border-color:#708d7b;box-shadow:0 0 0 2px rgba(83,119,96,.1)}
+.map-category-chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+.map-category-chips button{border:1px solid #dbe0d8;background:transparent;padding:6px 8px;font:inherit;font-size:8px;color:#57675e;cursor:pointer}
+.map-category-chips button.active{background:var(--ink);border-color:var(--ink);color:white}
+.map-list-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.map-list-heading small{font-size:8px;color:#78857d;white-space:nowrap}
+.map-municipality-picker{padding:14px 15px 10px;min-height:0}
+.map-municipality-picker>div:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 12px;max-height:190px;overflow:auto;margin-top:12px;padding-right:5px}
+.map-municipality-picker button{display:flex;justify-content:space-between;align-items:center;gap:5px;border:0;border-bottom:1px solid #e8e9e2;background:transparent;padding:7px 0;text-align:left;font:inherit;font-size:10px;color:#475650;cursor:pointer}
+.map-municipality-picker button span{color:#8a9990}
+.map-municipality-picker button.active{color:#183d3a;font-weight:700}
+.map-municipality-picker button.active span{color:#183d3a}
+.map-article-results{padding:16px 15px 18px;border-top:1px solid #e0e4dc;background:#f7f6f0}
+.map-result-group-title{font-size:8px;letter-spacing:1.1px;color:#6f806f;margin:15px 0 7px}
+.map-article-result{display:grid;grid-template-columns:1fr 20px;gap:4px 9px;padding:11px 10px;background:#fff;border:1px solid #e6e9e2;margin-top:6px;min-width:0}
+.map-article-result .map-article-meta{grid-column:1/2;font-size:7px;letter-spacing:1px;color:#718078}
+.map-article-result strong{font:500 13px/1.45 'Playfair Display',serif;overflow-wrap:anywhere}
+.map-article-result small{font-size:8px;color:#7a867e}
+.map-article-result>b{grid-column:2;grid-row:2/4;align-self:center;color:var(--green);font-size:13px}
+.map-article-result:hover{background:#edf1ea;border-color:#cbd6cc}
+.map-search-note{font-size:10px;line-height:1.8;color:#718078;margin:12px 0}
+.map-all-results{display:block;margin-top:13px;padding-top:11px;border-top:1px solid #dfe3db;font-size:8px;letter-spacing:1.2px;color:var(--green)}
+.map-municipality.map-selected{fill:#173c40;stroke:#fff;stroke-width:2.8;opacity:1}
+.map-municipality-picker>div:last-child::-webkit-scrollbar,.map-search-aside::-webkit-scrollbar{width:5px}
+.map-municipality-picker>div:last-child::-webkit-scrollbar-thumb,.map-search-aside::-webkit-scrollbar-thumb{background:#cbd4cb}
+@media(max-width:850px){.regional-map-layout{grid-template-columns:1fr}.map-search-aside{max-height:none;overflow:visible}.map-municipality-picker>div:last-child{max-height:230px}}
+@media(max-width:600px){.map-selected-place{padding:12px}.map-article-result{padding:10px}.map-article-result strong{font-size:12px}}
