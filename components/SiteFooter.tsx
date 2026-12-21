@@ -9,6 +9,7 @@ export default function SiteFooter(){
  return <footer className="footer">
   <div className="footer-brand">THE LAST FRONTIER <span>SHIKOKU</span></div>
   <p>THE JAPAN YOU HAVEN’T DISCOVERED.</p>
+  <div className="footer-directory-links"><Link href={locale==="ja"?"/regions":"/"+locale+"/regions"}>REGIONS ↗</Link><Link href={locale==="ja"?"/categories":"/"+locale+"/categories"}>CATEGORIES ↗</Link></div>
   <div className="footer-bottom">
    <span>© 2026 THE LAST FRONTIER SHIKOKU</span>
    <span>AN INDEPENDENT TRAVEL & CULTURE JOURNAL</span>

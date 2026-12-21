@@ -71,7 +71,7 @@ export default function Home() {
         </div>
         <div className="prefecture-grid">
           {prefectures.map((prefecture, index) => (
-            <Link href={"/?area=" + prefecture.jp + "#discover"} key={prefecture.jp} className="pref-card">
+            <Link href={"/regions/" + ({"徳島":"tokushima","香川":"kagawa","愛媛":"ehime","高知":"kochi"} as Record<string,string>)[prefecture.jp]} key={prefecture.jp} className="pref-card">
               <div className="pref-image" style={{ backgroundImage: "url('" + prefecture.img + "')" }} role="img" aria-label={prefecture.alt} />
               <div className="pref-number">0{index + 1}</div>
               <div className="pref-info"><span>{prefecture.jp} PREFECTURE</span><h3>{prefecture.name}</h3><p>{prefecture.desc}</p></div>
@@ -81,6 +81,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <div className="section-wrap center-link region-home-cta"><Link href="/regions" className="outline-link">EXPLORE ALL 95 MUNICIPALITIES <span>↗</span></Link></div>
 
       <section id="discover" className="discover-section">
         <div className="section-wrap">
@@ -96,7 +98,7 @@ export default function Home() {
           </div>
           <div className="place-grid">{filtered.slice(0, 6).map((place) => <PlaceCard key={place.slug} place={place} />)}</div>
           {filtered.length === 0 && <p className="empty">該当するスポットがありません。検索語を変えてください。</p>}
-          <div className="center-link"><Link href="/places" className="outline-link">VIEW ALL DISCOVERIES <span>↗</span></Link></div>
+          <div className="center-link"><Link href="/places" className="outline-link">VIEW ALL DISCOVERIES <span>↗</span></Link><p><Link href="/categories" className="text-link">BROWSE BY CATEGORY <b>↗</b></Link></p></div>
         </div>
       </section>
 
