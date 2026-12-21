@@ -555,7 +555,7 @@ export function ShikokuIslandGuide({locale="ja"}:GuideProps){
      <div className="special-filter-pills special-filter-pills-secondary">
       {["all","有人島","無人島・岩礁","公的離島紹介","主な地理上の島"].map(s=><button key={s} className={scope===s?"active":""} onClick={()=>setScope(s)}>{categoryLabels[s]}</button>)}
      </div>
-     <input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.searchIsland} aria-label={t.searchIsland}/>
+     <input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.islandSearch} aria-label={t.islandSearch}/>
     </div>
     <div className="island-results-label"><span>{filtered.length} {t.islandCount}</span><span>ISLANDS / ISLETS / REMOTE ISLANDS</span></div>
     <div className="island-grid">
