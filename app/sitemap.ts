@@ -17,7 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const directoryPages = [
     "/regions", "/food", "/onsen", "/categories", "/themes", "/places",
-    "/plan", "/photo-credits", "/about", "/contact", "/privacy-policy"
+    "/plan", "/photo-credits", "/about", "/contact", "/privacy-policy",
+    "/shikoku-88", "/setouchi-triennale", "/islands"
   ];
 
   add("/", "weekly", 1);

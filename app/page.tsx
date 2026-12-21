@@ -153,6 +153,28 @@ export default function Home() {
 
       <HomeThemeShowcase />
 
+
+      <section className="special-guides-promo section-wrap">
+        <div className="special-guides-promo-heading">
+          <div><span className="section-label">06 — THE SHIKOKU FIELD GUIDES</span><h2>Three journeys.<br /><em>One unforgettable region.</em></h2></div>
+          <p>信仰の道、島々のアート、海に浮かぶ小さな集落。<br />四国をもっと深く知るための特集ディレクトリ。</p>
+        </div>
+        <div className="special-guides-promo-grid">
+          <Link href="/shikoku-88" className="special-guides-promo-card">
+            <img src={photoAssets.shikokuKarst.src} alt={photoAssets.shikokuKarst.alt} loading="lazy" />
+            <span>THE SACRED ROUTE / 88 TEMPLES</span><h3>四国八十八ヶ所</h3><p>徳島から香川へ。全88札所を番号順にたどる遍路ガイド。</p><b>EXPLORE PILGRIMAGE ↗</b>
+          </Link>
+          <Link href="/setouchi-triennale" className="special-guides-promo-card">
+            <img src={photoAssets.setouchi.src} alt={photoAssets.setouchi.alt} loading="lazy" />
+            <span>CONTEMPORARY ART / 2028</span><h3>瀬戸内国際芸術祭</h3><p>次回2028年の会期・17会場エリアと島々のアートを紹介。</p><b>EXPLORE ART FESTIVAL ↗</b>
+          </Link>
+          <Link href="/islands" className="special-guides-promo-card">
+            <img src={photoAssets.ehime.src} alt={photoAssets.ehime.alt} loading="lazy" />
+            <span>ISLAND ENCYCLOPEDIA / 4 PREFECTURES</span><h3>四国の島々</h3><p>瀬戸内海から太平洋まで、四県の島を資料区分から探す。</p><b>EXPLORE ISLANDS ↗</b>
+          </Link>
+        </div>
+      </section>
+
       <section className="plan-section section-wrap" id="plan">
         <div className="section-label">07 — MAKE IT YOUR JOURNEY</div>
         <div className="plan-content">
