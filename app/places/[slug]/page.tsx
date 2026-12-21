@@ -1,13 +1,16 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { places } from "../../../data/places";
+import { ReviewSection } from "../../../components/ReviewWidgets";
+import { inferReviewType } from "../../../data/reviewCriteria";
 
 export function generateStaticParams() {
   return places.map((place) => ({ slug: place.slug }));
 }
 
-export default function PlaceDetail({ params }: { params: { slug: string } }) {
-  const place = places.find((item) => item.slug === params.slug);
+export default async function PlaceDetail({ params }: { params: Promise<{ slug: string }> }) {
+  const {slug}=await params;
+  const place = places.find((item) => item.slug === slug);
   if (!place) notFound();
 
   const heroStyle = place.image
@@ -47,6 +50,7 @@ export default function PlaceDetail({ params }: { params: { slug: string } }) {
             </dl>
           </aside>
         </div>
+        <ReviewSection spotType={inferReviewType(place.category)} spotSlug={place.slug} spotName={place.name} area={place.area+"県"}/>
       </div>
     </main>
   );

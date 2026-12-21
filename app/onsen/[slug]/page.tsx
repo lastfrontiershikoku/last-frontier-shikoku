@@ -6,16 +6,18 @@ import OnsenVisualProfile from "../../../components/OnsenVisualProfile";
 import { OnsenIllustration } from "../../../components/EditorialIllustrations";
 import { ReviewSection } from "../../../components/ReviewWidgets";
 
-type PageProps={params:{slug:string}};
+type PageProps={params:Promise<{slug:string}>};
 
 export function generateStaticParams(){return onsens.map(item=>({slug:item.slug}));}
-export function generateMetadata({params}:PageProps):Metadata{
- const onsen=onsens.find(item=>item.slug===params.slug);
+export async function generateMetadata({params}:PageProps):Promise<Metadata>{
+ const {slug}=await params;
+ const onsen=onsens.find(item=>item.slug===slug);
  if(!onsen)return {title:"Onsen not found | THE LAST FRONTIER SHIKOKU"};
  return {title:onsen.name+" | The Onsen Encyclopedia — THE LAST FRONTIER SHIKOKU",description:onsen.description,openGraph:{title:onsen.name+" | THE LAST FRONTIER SHIKOKU",description:onsen.description}};
 }
-export default function OnsenDetailPage({params}:PageProps){
- const onsen=onsens.find(item=>item.slug===params.slug);
+export default async function OnsenDetailPage({params}:PageProps){
+ const {slug}=await params;
+ const onsen=onsens.find(item=>item.slug===slug);
  if(!onsen)notFound();
  return <main className="onsen-detail-page">
   <section className={onsen.image?"onsen-detail-hero":"onsen-detail-hero onsen-detail-hero-illustrated"} style={onsen.image?{backgroundImage:"linear-gradient(90deg,rgba(10,25,31,.75),rgba(10,25,31,.18)),url('"+onsen.image+"')"}:undefined}>

@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import LegalPage, { getLegalMetadata } from "../../../components/LegalPages";
 import { isLocale } from "../../../data/messages";
 import type { Locale } from "../../../data/messages";
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  return isLocale(params.locale) ? getLegalMetadata("privacy-policy", params.locale as Locale) : {};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const {locale}=await params;
+  return isLocale(locale) ? getLegalMetadata("privacy-policy", locale as Locale) : {};
 }
-export default function InternationalPrivacyPolicyPage({ params }: { params: { locale: string } }) {
-  if (!isLocale(params.locale)) notFound();
-  return <LegalPage kind="privacy-policy" locale={params.locale as Locale} />;
+export default async function InternationalPrivacyPolicyPage({ params }: { params: Promise<{ locale: string }> }) {
+  const {locale}=await params;
+  if (!isLocale(locale)) notFound();
+  return <LegalPage kind="privacy-policy" locale={locale as Locale} />;
 }

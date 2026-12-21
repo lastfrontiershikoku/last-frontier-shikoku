@@ -10,21 +10,23 @@ import FoodVisualProfile from "../../../components/FoodVisualProfile";
 import { photoAssets, restaurantPhotoKey } from "../../../data/photoAssets";
 import { ReviewSection } from "../../../components/ReviewWidgets";
 
-type PageProps = { params: { slug: string } };
+type PageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return restaurants.filter((restaurant) => restaurant.slug !== "yamadaya").map((restaurant) => ({ slug: restaurant.slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const restaurant = restaurants.find((item) => item.slug === params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const {slug}=await params;
+  const restaurant = restaurants.find((item) => item.slug === slug);
   if (!restaurant) return { title: "Restaurant not found | THE LAST FRONTIER SHIKOKU" };
   const description = restaurant.description;
   return { title: restaurant.name + " | THE LAST FRONTIER SHIKOKU", description, openGraph: { title: restaurant.name, description } };
 }
 
-export default function RestaurantDetailPage({ params }: PageProps) {
-  const restaurant = restaurants.find((item) => item.slug === params.slug);
+export default async function RestaurantDetailPage({ params }: PageProps) {
+  const {slug}=await params;
+  const restaurant = restaurants.find((item) => item.slug === slug);
   if (!restaurant) notFound();
   const isCafe = restaurant.venueType === "cafe";
   const fallbackKey = restaurant.image ? null : restaurantPhotoKey(restaurant);

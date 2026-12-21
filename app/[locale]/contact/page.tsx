@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import LegalPage, { getLegalMetadata } from "../../../components/LegalPages";
 import { isLocale } from "../../../data/messages";
 import type { Locale } from "../../../data/messages";
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  return isLocale(params.locale) ? getLegalMetadata("contact", params.locale as Locale) : {};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const {locale}=await params;
+  return isLocale(locale) ? getLegalMetadata("contact", locale as Locale) : {};
 }
-export default function InternationalContactPage({ params }: { params: { locale: string } }) {
-  if (!isLocale(params.locale)) notFound();
-  return <LegalPage kind="contact" locale={params.locale as Locale} />;
+export default async function InternationalContactPage({ params }: { params: Promise<{ locale: string }> }) {
+  const {locale}=await params;
+  if (!isLocale(locale)) notFound();
+  return <LegalPage kind="contact" locale={locale as Locale} />;
 }
