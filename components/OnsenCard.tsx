@@ -1,10 +1,12 @@
 import Link from "next/link";
 import type {Onsen} from "../data/onsen";
+import { OnsenIllustration } from "./EditorialIllustrations";
 export default function OnsenCard({onsen}:{onsen:Onsen}){
  return <Link href={"/onsen/"+onsen.slug} className="onsen-card">
-  <div className={onsen.image?"onsen-card-image":"onsen-card-image photo-pending"} style={onsen.image?{backgroundImage:"url('"+onsen.image+"')"}:undefined}>
+  <div className={onsen.image?"onsen-card-image":"onsen-card-image onsen-card-image-illustrated"} style={onsen.image?{backgroundImage:"url('"+onsen.image+"')"}:undefined}>
+   {!onsen.image&&<OnsenIllustration subject={[onsen.onsenType,onsen.area,onsen.name].join(" ")} />}
    <span className="onsen-card-area">{onsen.prefecture} / {onsen.area}</span>
-   {onsen.image?<span className="onsen-photo-credit">{onsen.imageCredit}</span>:<span className="photo-pending-label">OFFICIAL PHOTO PENDING</span>}
+   {onsen.image?<span className="onsen-photo-credit">{onsen.imageCredit}</span>:<span className="onsen-card-illustration-label">ONSEN LANDSCAPE ILLUSTRATION</span>}
    <span className="onsen-card-type">{onsen.onsenType}</span>
   </div>
   <div className="onsen-card-copy">
