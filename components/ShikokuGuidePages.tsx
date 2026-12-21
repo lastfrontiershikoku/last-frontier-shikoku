@@ -570,7 +570,7 @@ export function ShikokuIslandGuide({locale="ja"}:GuideProps){
       <h3>{item[2]}</h3><p>{item[1]}</p>
       {item[4]&&<span className="island-group">{item[4]}</span>}
       <a href={mapsUrl(item[2]+" "+item[1]+" "+item[0]+"県")} target="_blank" rel="noreferrer">{t.islandMap} ↗</a>
-      <a className="guide-review-link" href={reviewHref("island","island-"+String(index+1).padStart(3,"0"),item[2],item[0]+"県・"+item[1],locale)}>{t.reviewLink} ↗</a>
+      <a className="guide-review-link" href={reviewHref("island","island-"+String(islandRows.indexOf(item)+1).padStart(3,"0"),item[2],item[0]+"県・"+item[1],locale)}>{t.reviewLink} ↗</a>
      </article>)}
     </div>
     {filtered.length===0&&<p className="special-empty">該当する島がありません。条件を変えて検索してください。</p>}
