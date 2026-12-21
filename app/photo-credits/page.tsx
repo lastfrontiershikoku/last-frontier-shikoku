@@ -3,7 +3,7 @@ import { photoCredits } from "../../data/photoCredits";
 
 export const metadata: Metadata = {
   title: "Photo Credits & Usage Notes | THE LAST FRONTIER SHIKOKU",
-  description: "THE LAST FRONTIER SHIKOKUで使用する、四国各地の公式観光フォトライブラリー写真の出典と利用条件。"
+  description: "THE LAST FRONTIER SHIKOKUの写真出典、公式観光フォトライブラリー、PAKUTASO、Wikimedia Commonsの利用条件。"
 };
 
 export default function PhotoCreditsPage() {
@@ -12,10 +12,11 @@ export default function PhotoCreditsPage() {
       <div className="section-wrap">
         <div className="section-label">EDITORIAL POLICY / IMAGE SOURCES</div>
         <h1 className="page-title">Photo <em>credits.</em></h1>
-        <p className="page-lead">本サイトの写真は、四国の自治体・観光協会・地域観光団体が公開する公式フォトライブラリーを中心に選定しています。各写真の出典と利用条件を確認し、撮影場所の取り違えや、実際の店舗写真と誤認される表現を避けるため、必要な注記を併記しています。</p>
+        <p className="page-lead">本サイトでは、四国の自治体・観光協会・地域観光団体の公式写真に加え、商用利用条件が明示されたPAKUTASOのフリー写真素材、Wikimedia CommonsのCC0写真を使用しています。写真ごとに出典・利用条件を確認し、実際の店舗や温泉施設で撮影した写真と誤認されないよう、イメージ写真には注記を付けています。</p>
         <div className="photo-policy-panel">
-          <h2>How we use official photographs.</h2>
-          <p>写真は各提供元が定める観光PR用途の範囲でのみ使用します。販売、再配布、画像素材としての再提供は行いません。許可が必要な素材は、承認前には掲載しません。トリミングは表示領域に合わせた必要最小限にとどめます。</p>
+          <h2>How we use photographs & image resources.</h2>
+          <p>自治体・観光協会の公式写真は、各提供元が定める観光PR用途・クレジット表記・報告手続きの範囲で使用します。PAKUTASOの写真素材は同サイトの利用規約に従い、個人・商用利用の範囲で掲載します。写真素材そのものの販売・再配布は行いません。Wikimedia CommonsのCC0素材は、公開されたライセンス条件に従って利用します。</p>
+          <p>店舗・温泉施設の写真が未確認の場合は、汎用の料理・温泉写真をイメージとして使用し、特定の店舗や施設の写真ではないことを明記します。公式写真のトリミングは表示領域に合わせた必要最小限にとどめます。</p>
           <p>徳島の素材は掲載ページURLの報告、愛媛の素材は成果物の提出など、提供元の規約に応じた事後手続きが必要です。公開・更新後も、掲載先URLや成果物の提出状況を運営者が管理してください。</p>
         </div>
         <section className="original-illustration-panel">
@@ -40,7 +41,7 @@ export default function PhotoCreditsPage() {
               </div>
               <p><strong>{item.photo}</strong> — {item.credit}</p>
               <p>{item.terms}</p>
-              <a href={item.source} target="_blank" rel="noreferrer">OPEN OFFICIAL SOURCE ↗</a>
+              <a href={item.source} target="_blank" rel="noreferrer">OPEN SOURCE & LICENSE ↗</a>
             </article>
           ))}
         </div>

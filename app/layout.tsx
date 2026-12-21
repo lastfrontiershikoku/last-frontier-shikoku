@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteFooter from "../components/SiteFooter";
 import "./globals.css";
 import SiteHeader from "../components/SiteHeader";
+import SitePhotoMasthead from "../components/SitePhotoMasthead";
 import { SITE_NAME, SITE_URL } from "../lib/site";
 
 const siteDescription = "Discover the four prefectures of Shikoku, Japan. Explore local food, restaurants, cafes, onsen, nature, culture and 95 municipalities across Tokushima, Kagawa, Ehime and Kochi.";
@@ -15,39 +16,17 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
-  keywords: [
-    "四国旅行", "四国観光", "徳島", "香川", "愛媛", "高知",
-    "四国グルメ", "四国温泉", "四国自然", "四国文化",
-    "Shikoku travel", "Shikoku tourism", "Shikoku food", "Shikoku onsen",
-    "Tokushima", "Kagawa", "Ehime", "Kochi"
-  ],
+  keywords: ["四国旅行","四国観光","徳島","香川","愛媛","高知","四国グルメ","四国温泉","四国自然","四国文化","Shikoku travel","Shikoku tourism","Shikoku food","Shikoku onsen","Tokushima","Kagawa","Ehime","Kochi"],
   verification: googleVerification ? { google: googleVerification } : undefined,
   referrer: "origin-when-cross-origin",
   formatDetection: { telephone: false, address: false, email: false },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1
-    }
-  },
+  robots: { index:true,follow:true,googleBot:{index:true,follow:true,"max-image-preview":"large","max-snippet":-1,"max-video-preview":-1} },
   openGraph: {
-    type: "website",
-    siteName: SITE_NAME,
-    title: "THE LAST FRONTIER SHIKOKU | The Japan You Haven’t Discovered",
-    description: siteDescription,
-    locale: "ja_JP",
-    alternateLocale: ["en_US", "ko_KR"]
+    type:"website",siteName:SITE_NAME,
+    title:"THE LAST FRONTIER SHIKOKU | The Japan You Haven’t Discovered",
+    description:siteDescription,locale:"ja_JP",alternateLocale:["en_US","ko_KR"]
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "THE LAST FRONTIER SHIKOKU",
-    description: siteDescription
-  }
+  twitter:{card:"summary_large_image",title:"THE LAST FRONTIER SHIKOKU",description:siteDescription}
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -55,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="ja">
       <body>
         <SiteHeader />
+        <SitePhotoMasthead />
         {children}
         <SiteFooter />
       </body>

@@ -7,6 +7,7 @@ import InstagramPosts from "../../../components/InstagramPosts";
 import UdonProfileSection from "../../../components/UdonProfile";
 import { FoodIllustration } from "../../../components/EditorialIllustrations";
 import FoodVisualProfile from "../../../components/FoodVisualProfile";
+import { photoAssets, restaurantPhotoKey } from "../../../data/photoAssets";
 
 type PageProps = { params: { slug: string } };
 
@@ -25,22 +26,28 @@ export default function RestaurantDetailPage({ params }: PageProps) {
   const restaurant = restaurants.find((item) => item.slug === params.slug);
   if (!restaurant) notFound();
   const isCafe = restaurant.venueType === "cafe";
+  const fallbackKey = restaurant.image ? null : restaurantPhotoKey(restaurant);
+  const fallbackPhoto = fallbackKey ? photoAssets[fallbackKey] : null;
+  const heroImage = restaurant.image || fallbackPhoto?.src || "";
+  const heroPhotoNote = restaurant.image ? restaurant.imageNote : fallbackPhoto?.note || "";
   return (
     <main className="restaurant-article">
-      <section className={restaurant.image ? "restaurant-hero" : "restaurant-hero restaurant-hero-illustrated"} style={restaurant.image ? { backgroundImage: "linear-gradient(90deg,rgba(10,25,31,.78),rgba(10,25,31,.2)),url('" + restaurant.image + "')" } : undefined}>
-        {!restaurant.image && <FoodIllustration subject={[restaurant.category,restaurant.foodGroup,...restaurant.signatureDishes].join(" ")} className="editorial-hero-art" />}
+      <section className={heroImage ? "restaurant-hero" : "restaurant-hero restaurant-hero-illustrated"} style={heroImage ? { backgroundImage: "linear-gradient(90deg,rgba(8,39,59,.78),rgba(8,39,59,.2)),url('" + heroImage + "')" } : undefined}>
+        {!heroImage && <FoodIllustration subject={[restaurant.category,restaurant.foodGroup,...restaurant.signatureDishes].join(" ")} className="editorial-hero-art" />}
         <div className="restaurant-hero-content">
           <div className="section-label">{restaurant.prefecture} — SHIKOKU FOOD DIRECTORY</div>
           <span className="restaurant-hero-kicker">{isCafe ? "CAFE" : "RESTAURANT"} / {restaurant.foodGroup.toUpperCase()} / {restaurant.area.toUpperCase()}</span>
           <h1>{restaurant.name}</h1><p>{restaurant.description}</p>
           <a href="#restaurant-details" className="hero-link">EXPLORE THIS {isCafe ? "CAFE" : "RESTAURANT"} <span>↓</span></a>
         </div>
-        {!restaurant.image && <span className="restaurant-hero-illustration-label">ORIGINAL FOOD ILLUSTRATION · NOT A STORE PHOTOGRAPH</span>}
+        {!heroImage && <span className="restaurant-hero-illustration-label">ORIGINAL FOOD ILLUSTRATION · NOT A STORE PHOTOGRAPH</span>}
         {restaurant.image && restaurant.imageCredit && <span className="restaurant-hero-photo-credit">{restaurant.imageCredit}</span>}
+        {!restaurant.image && fallbackPhoto && <span className="restaurant-hero-photo-credit">ILLUSTRATIVE FOOD PHOTO · NOT THIS VENUE</span>}
       </section>
       <div className="section-wrap restaurant-article-body" id="restaurant-details">
         <div className="restaurant-breadcrumb"><Link href="/">HOME</Link><span>/</span><Link href="/food">FOOD</Link><span>/</span><span>{restaurant.prefecture.toUpperCase()}</span></div>
         {restaurant.image && restaurant.imageNote && <p className="restaurant-image-note">{restaurant.imageNote} <span>{restaurant.imageCredit}</span> {restaurant.imageSourceUrl && <a href={restaurant.imageSourceUrl} target="_blank" rel="noreferrer">PHOTO SOURCE ↗</a>}</p>}
+        {!restaurant.image && fallbackPhoto && <p className="restaurant-image-note">{heroPhotoNote} <a href={fallbackPhoto.source} target="_blank" rel="noreferrer">PHOTO SOURCE ↗</a></p>}
         <div className="restaurant-status"><span className="status-dot" /><span>OFFICIAL INFORMATION REVIEWED</span><span className="status-divider">·</span><span>EDITORIAL VISIT REVIEW PENDING</span></div>
         <section className="restaurant-lead-grid restaurant-generic-lead">
           <div><div className="section-label">01 — THE {isCafe ? "CAFE" : "RESTAURANT"}</div><h2>Discover <em>{restaurant.prefecture}.</em></h2><p>{restaurant.description}</p><div className="restaurant-taxonomy"><span>{restaurant.category}</span><span>{restaurant.foodGroup}</span><span>{restaurant.area}</span></div></div>
