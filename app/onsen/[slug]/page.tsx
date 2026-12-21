@@ -4,6 +4,7 @@ import {notFound} from "next/navigation";
 import {onsens} from "../../../data/onsen";
 import OnsenVisualProfile from "../../../components/OnsenVisualProfile";
 import { OnsenIllustration } from "../../../components/EditorialIllustrations";
+import { ReviewSection } from "../../../components/ReviewWidgets";
 
 type PageProps={params:{slug:string}};
 
@@ -55,6 +56,7 @@ export default function OnsenDetailPage({params}:PageProps){
     <div><div className="section-label">04 — OFFICIAL SOURCES</div><h2>Confirm before <em>you go.</em></h2><p>温泉データは施設・自治体・観光協会の公式案内をもとにしています。泉質・浴用設備・日帰り利用条件は施設ごとに異なるため、最新の案内をご確認ください。</p><div className="restaurant-social-links"><a href={onsen.officialUrl} target="_blank" rel="noreferrer">OFFICIAL WEBSITE ↗</a>{onsen.officialInfoUrl&&onsen.officialInfoUrl!==onsen.officialUrl&&<a href={onsen.officialInfoUrl} target="_blank" rel="noreferrer">TOURISM INFORMATION ↗</a>}</div></div>
     <aside className="source-panel"><span className="section-label">EDITORIAL NOTE</span><p>掲載している泉質名は、公式情報に記載された表記を引用・要約しています。効能を保証するものではありません。体調や入浴上の注意については、各施設の掲示に従ってください。</p><p>最終情報確認日：{onsen.lastVerified}</p></aside>
    </section>
+   <ReviewSection spotType="onsen" spotSlug={onsen.slug} spotName={onsen.name} area={onsen.prefecture+"県・"+onsen.area}/>
    <div className="onsen-back"><Link href="/onsen" className="outline-link">BACK TO ONSEN ENCYCLOPEDIA <span>↗</span></Link></div>
   </div>
  </main>;

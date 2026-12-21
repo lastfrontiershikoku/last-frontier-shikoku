@@ -8,6 +8,7 @@ import UdonProfileSection from "../../../components/UdonProfile";
 import { FoodIllustration } from "../../../components/EditorialIllustrations";
 import FoodVisualProfile from "../../../components/FoodVisualProfile";
 import { photoAssets, restaurantPhotoKey } from "../../../data/photoAssets";
+import { ReviewSection } from "../../../components/ReviewWidgets";
 
 type PageProps = { params: { slug: string } };
 
@@ -96,6 +97,7 @@ export default function RestaurantDetailPage({ params }: PageProps) {
           <InstagramPosts name={restaurant.name} profileUrl={restaurant.instagramUrl || undefined} posts={restaurant.instagramPosts || []} />
           <aside className="source-panel"><span className="section-label">EDITORIAL TRANSPARENCY</span><p>店舗基本情報は公式店舗案内、自治体・観光協会の案内を参照しています。現地での実食レビューは未実施のため、味・接客・待ち時間・総合点は評価していません。</p><p>情報確認日：{restaurant.lastVerified}</p><p>掲載写真がない場合は、店舗写真の掲載許諾・利用条件を確認できていないため、画像を控えています。</p></aside>
         </section>
+        <ReviewSection spotType={isCafe?"cafe":"restaurant"} spotSlug={restaurant.slug} spotName={restaurant.name} area={restaurant.prefecture+"県・"+restaurant.area}/>
         <div className="restaurant-back-link"><Link href="/food" className="outline-link">BACK TO FOOD DIRECTORY <span>↗</span></Link></div>
       </div>
     </main>

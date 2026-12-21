@@ -5,6 +5,7 @@ import {InternationalFoodDetail} from "../../../../components/InternationalDetai
 import {getVenueCopy} from "../../../../data/international";
 import {isLocale} from "../../../../data/messages";
 import type {Locale} from "../../../../data/messages";
+import {ReviewSection} from "../../../../components/ReviewWidgets";
 export function generateStaticParams(){return ["en","ko"].flatMap(locale=>restaurants.map(item=>({locale,slug:item.slug})));}
 export function generateMetadata({params}:{params:{locale:string;slug:string}}):Metadata{
  if(!isLocale(params.locale))return {};
@@ -16,5 +17,5 @@ export default function InternationalFoodDetailPage({params}:{params:{locale:str
  if(!isLocale(params.locale))notFound();
  const restaurant=restaurants.find(item=>item.slug===params.slug);
  if(!restaurant)notFound();
- return <InternationalFoodDetail restaurant={restaurant} locale={params.locale as Locale}/>;
+ return <><InternationalFoodDetail restaurant={restaurant} locale={params.locale as Locale}/><ReviewSection spotType={restaurant.venueType==="cafe"?"cafe":"restaurant"} spotSlug={restaurant.slug} spotName={getVenueCopy(restaurant,params.locale as Locale).title} area={restaurant.prefecture+"県・"+restaurant.area}/></>;
 }

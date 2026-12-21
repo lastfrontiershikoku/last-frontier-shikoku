@@ -38,7 +38,7 @@ const copy: Record<Locale | "ja", Record<LegalPageKind, LegalCopy>> = {
     {heading:"4. 外部サービス・埋め込みコンテンツ",paragraphs:["一部の店舗ページではInstagramの投稿を埋め込み、一部の地図表示ではGoogle Mapsをiframeで読み込みます。これらのコンテンツを含むページを閲覧すると、各サービス提供者にIPアドレス、ブラウザ情報、閲覧ページ等が送信される場合があります。各サービスでの情報の取り扱いは、それぞれのプライバシーポリシーをご確認ください。"]},
     {heading:"5. サーバー・外部リンク",paragraphs:["本サイトはVercelのホスティング基盤を利用しています。サイトの配信・保護・障害対応のため、ホスティング事業者側でアクセスログ等が取り扱われる場合があります。Vercelにおける情報の取り扱いは、同社のプライバシーポリシーをご確認ください。","本サイトから外部の公式サイト、SNS、地図サービス等へ移動した場合、移動先サイトのプライバシーポリシーおよび利用条件が適用されます。"]},
     {heading:"6. お問い合わせ時の情報",paragraphs:["本サイトの訂正・不具合窓口にはGitHubの公開Issueを利用しています。投稿した内容は公開され、GitHubのアカウント情報などが表示される場合があります。非公開にしたい個人情報や機密情報は投稿しないでください。GitHubでの情報の取り扱いは、GitHubのプライバシーに関する説明をご確認ください。"]},
-    {heading:"7. 本ポリシーの変更",paragraphs:["機能や利用サービスの変更に応じて、本ポリシーを改定する場合があります。変更後の内容は本ページに掲載した時点から適用します。"]}
+    {heading:"7. 口コミ・写真投稿",paragraphs:["口コミ投稿では表示名、訪問月、カテゴリ別評価、本文、任意のアドバイスと写真を保存します。会員登録やメールアドレスは必要ありません。投稿は運営側で確認し、承認された内容のみ公開します。","写真は1投稿につき最大20枚です。JPEG・PNG・WebPはブラウザー上でWebPに変換し、GPS位置情報などのメタデータを除去してから保存します。1枚あたりの保存上限は2MBです。","不正投稿の抑止に、IPアドレスを秘密のソルトでハッシュ化し、24時間の投稿回数制限に利用します。元のIPアドレスは口コミレコードに保存しません。"]},\n    {heading:"8. 本ポリシーの変更",paragraphs:["機能や利用サービスの変更に応じて、本ポリシーを改定する場合があります。変更後の内容は本ページに掲載した時点から適用します。"]}
    ]
   }
  },
@@ -63,13 +63,13 @@ const copy: Record<Locale | "ja", Record<LegalPageKind, LegalCopy>> = {
   "privacy-policy": {
    eyebrow:"PRIVACY POLICY",title:"Privacy policy",lead:"This page explains how THE LAST FRONTIER SHIKOKU handles information when you use this website.",updated:"Last updated: December 21, 2026",
    sections:[
-    {heading:"1. General",paragraphs:["We aim to handle information responsibly and only as needed to operate this site. The current site does not provide account registration or a proprietary contact form that collects names or email addresses."]},
+    {heading:"1. General",paragraphs:["We aim to handle information responsibly and only as needed to operate this site. The site does not require account registration or collect email addresses. Community reviews do collect a display name, visit month, ratings, review text, optional tips and photos."]},
     {heading:"2. Browser storage and saved places",paragraphs:["The restaurant-favourites feature stores identifiers for saved listings in localStorage in your own browser. This information is used to display your saved places and is not sent to our website server by that feature.","You can remove this information by clearing this site's stored data in your browser. Availability of localStorage depends on your browser settings."]},
     {heading:"3. Cookies and analytics",paragraphs:["The current site code does not include Google Analytics or advertising tags. The favourites feature uses localStorage rather than cookies. If analytics, advertising or other external services are added in the future, this policy will be updated to explain their purpose and providers."]},
     {heading:"4. Third-party embeds",paragraphs:["Some restaurant pages embed Instagram posts, and some map panels load Google Maps in an iframe. When you view a page containing this content, the relevant provider may receive information such as your IP address, browser details and the page being viewed. Please review the providers' privacy policies for details."]},
     {heading:"5. Hosting and external links",paragraphs:["This website is hosted on Vercel. The hosting provider may process access logs and related technical information to deliver, secure and troubleshoot the service. Please see Vercel's privacy policy for its handling of information.","When you follow a link to an external business website, social network, map or other service, that provider's privacy policy and terms apply."]},
     {heading:"6. Contact submissions",paragraphs:["Our correction and technical-issue channel uses public GitHub Issues. Submissions are public and may display account information. Do not post private or confidential information. Please see GitHub's privacy statement for information about its handling of data."]},
-    {heading:"7. Changes to this policy",paragraphs:["We may update this policy when site features or service providers change. Revisions take effect when posted on this page."]}
+    {heading:"7. Community reviews and photo uploads",paragraphs:["When a visitor submits a review, we store a display name, visit month, category-specific ratings, review text, optional tips and uploaded photos. Account registration and email addresses are not required. Reviews are checked by the site operator before publication; only approved submissions are public.","A review may include up to 20 photos. JPEG, PNG and WebP images are converted in the browser to WebP files of up to 2 MB each, with embedded metadata such as GPS coordinates removed before upload.","To reduce abuse, the originating IP address is hashed with a secret salt and used only for a 24-hour submission limit. The raw IP address is not stored in review records."]},\n    {heading:"8. Changes to this policy",paragraphs:["We may update this policy when site features or service providers change. Revisions take effect when posted on this page."]}
    ]
   }
  },
@@ -94,13 +94,13 @@ const copy: Record<Locale | "ja", Record<LegalPageKind, LegalCopy>> = {
   "privacy-policy": {
    eyebrow:"PRIVACY POLICY",title:"개인정보 처리방침",lead:"THE LAST FRONTIER SHIKOKU 웹사이트 이용 시 정보 처리에 관한 안내입니다.",updated:"최종 업데이트: 2026년 12월 21일",
    sections:[
-    {heading:"1. 기본 방침",paragraphs:["본 사이트는 개인정보를 배려하며 사이트 운영에 필요한 범위에서 정보를 처리합니다. 현재 회원가입 기능이나 이름·이메일 주소를 수집하는 자체 문의 양식은 제공하지 않습니다."]},
+    {heading:"1. 기본 방침",paragraphs:["본 사이트는 개인정보를 배려하며 사이트 운영에 필요한 범위에서 정보를 처리합니다. 회원가입이나 이메일 주소 수집은 필요하지 않습니다. 커뮤니티 후기 기능에서는 표시 이름, 방문 월, 평가, 후기 본문, 선택 팁과 사진을 저장합니다."]},
     {heading:"2. 브라우저 저장 및 즐겨찾기",paragraphs:["음식점 즐겨찾기 기능은 저장한 목록의 식별 정보를 이용자의 브라우저 localStorage에 저장합니다. 이 정보는 즐겨찾기 표시를 위한 것이며 해당 기능을 통해 본 사이트 서버로 전송되지 않습니다.","브라우저의 사이트 데이터 또는 방문 기록 설정에서 본 사이트의 저장 데이터를 삭제할 수 있습니다. localStorage 사용 가능 여부는 브라우저 설정에 따라 달라집니다."]},
     {heading:"3. 쿠키 및 접속 분석",paragraphs:["현재 사이트 코드에는 Google Analytics 등 접속 분석 태그나 광고 태그가 포함되어 있지 않습니다. 즐겨찾기 기능은 쿠키가 아닌 localStorage를 사용합니다. 앞으로 분석·광고 등 외부 서비스를 도입하면 목적과 제공업체를 이 페이지에 추가합니다."]},
     {heading:"4. 외부 서비스 및 삽입 콘텐츠",paragraphs:["일부 음식점 페이지에는 Instagram 게시물이 삽입되어 있고, 일부 지도는 iframe으로 Google Maps를 불러옵니다. 해당 콘텐츠가 포함된 페이지를 열면 서비스 제공업체에 IP 주소, 브라우저 정보, 열람 페이지 등이 전송될 수 있습니다. 자세한 내용은 각 제공업체의 개인정보 처리방침을 확인해 주세요."]},
     {heading:"5. 호스팅 및 외부 링크",paragraphs:["본 사이트는 Vercel의 호스팅 환경을 사용합니다. 사이트 제공·보안·장애 대응을 위해 호스팅 사업자가 접속 로그 등 기술 정보를 처리할 수 있습니다. 자세한 내용은 Vercel 개인정보 처리방침을 확인해 주세요.","외부 업체의 공식 홈페이지, SNS, 지도 서비스 등으로 이동하면 해당 서비스의 개인정보 처리방침과 이용 조건이 적용됩니다."]},
     {heading:"6. 문의 시 정보",paragraphs:["정보 정정 및 기술 문제 신고에는 GitHub 공개 Issue를 이용합니다. 게시 내용은 공개되며 GitHub 계정 정보가 표시될 수 있습니다. 개인 또는 기밀 정보는 게시하지 마세요. GitHub의 정보 처리에 대해서는 GitHub 개인정보 안내를 확인해 주세요."]},
-    {heading:"7. 방침 변경",paragraphs:["사이트 기능이나 이용 서비스가 변경되는 경우 본 방침을 개정할 수 있습니다. 변경 내용은 이 페이지에 게시한 시점부터 적용됩니다."]}
+    {heading:"7. 커뮤니티 후기 및 사진 업로드",paragraphs:["후기를 등록하면 표시 이름, 방문 월, 카테고리별 평가, 후기 본문, 선택한 팁과 사진을 저장합니다. 회원가입이나 이메일 주소는 필요하지 않습니다. 운영자가 확인한 뒤 승인된 후기만 공개합니다.","후기당 사진은 최대 20장입니다. JPEG·PNG·WebP 이미지는 브라우저에서 WebP로 변환하고 GPS 좌표 등 메타데이터를 제거한 뒤 업로드합니다. 사진 한 장의 저장 용량은 최대 2MB입니다.","부정 등록을 줄이기 위해 접속 IP 주소는 비밀 솔트로 해시 처리하여 24시간 등록 횟수 제한에만 사용합니다. 원본 IP 주소는 후기 레코드에 저장하지 않습니다."]},\n    {heading:"8. 방침 변경",paragraphs:["사이트 기능이나 이용 서비스가 변경되는 경우 본 방침을 개정할 수 있습니다. 변경 내용은 이 페이지에 게시한 시점부터 적용됩니다."]}
    ]
   }
  }
