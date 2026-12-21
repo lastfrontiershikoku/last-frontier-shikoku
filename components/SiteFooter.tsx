@@ -13,6 +13,9 @@ export default function SiteFooter(){
   <div className="footer-directory-links">
    <Link href={path("/regions")}>REGIONS ↗</Link>
    <Link href={path("/categories")}>CATEGORIES ↗</Link>
+   <Link href={path("/shikoku-88")}>PILGRIMAGE 88 ↗</Link>
+   <Link href={path("/setouchi-triennale")}>SETOUCHI TRIENNALE ↗</Link>
+   <Link href={path("/islands")}>ISLANDS ↗</Link>
    <Link href={path("/about")}>{labels.about} ↗</Link>
    <Link href={path("/contact")}>{labels.contact} ↗</Link>
    <Link href={path("/privacy-policy")}>{labels.privacy} ↗</Link>

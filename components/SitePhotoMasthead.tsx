@@ -10,6 +10,9 @@ function resolvePhoto(path:string):{key:PhotoAssetKey;copy:Copy}{
  const route=parts[0]||"",slug=parts[1]||"";
  const t=(j:string,e:string,k:string)=>locale==="en"?e:locale==="ko"?k:j;
  const copyFor=(key:PhotoAssetKey,kicker:string)=>({key,copy:{kicker,sourceLabel:t("写真提供・出典","PHOTO SOURCE","사진 출처"),imageNote:photoAssets[key].note||photoAssets[key].credit}});
+ if(route==="shikoku-88")return copyFor("shikokuKarst",t("四国八十八ヶ所を巡る","THE SHIKOKU PILGRIMAGE","시코쿠 순례길"));
+ if(route==="setouchi-triennale")return copyFor("setouchi",t("瀬戸内国際芸術祭","SETOUCHI TRIENNALE","세토우치 국제예술제"));
+ if(route==="islands")return copyFor("setouchi",t("四国の島々を訪ねる","ISLANDS OF SHIKOKU","시코쿠의 섬들"));
  if(route==="regions"){
   if(!slug)return copyFor("setouchi",t("四国四県をめぐる","FOUR PREFECTURES, ONE ISLAND","시코쿠 네 개 현"));
   return copyFor(prefecturePhoto[slug]||"setouchi",t("地域の風景","REGIONAL LANDSCAPES","지역 풍경"));
@@ -51,7 +54,9 @@ function localizedPhotoNote(key:PhotoAssetKey,locale:string,fallback:string){
 export default function SitePhotoMasthead(){
  const pathname=usePathname()||"/";
  const cleanPath=pathname.replace(/\/$/,"")||"/";
- if(cleanPath==="/"||cleanPath==="/en"||cleanPath==="/ko"||cleanPath==="/onsen")return null;
+ const routeParts=cleanPath.split("/").filter(Boolean);
+ const activeRoute=routeParts[0]==="en"||routeParts[0]==="ko"?routeParts[1]:routeParts[0];
+ if(cleanPath==="/"||cleanPath==="/en"||cleanPath==="/ko"||cleanPath==="/onsen"||["shikoku-88","setouchi-triennale","islands"].includes(activeRoute||""))return null;
  const {key,copy}=resolvePhoto(cleanPath),asset=photoAssets[key];
  const first=cleanPath.split("/")[1];
  const locale=first==="en"||first==="ko"?first:"ja";
