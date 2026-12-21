@@ -1,5 +1,5 @@
 export type EditorialPhoto = {src:string;alt:string;title:string;credit:string;source:string;note?:string};
-export const photoAssets = {
+const photos = {
  setouchi:{src:"https://download.pakutaso.com/shared/img/thumb/yogon1014_TP_V.jpg",alt:"夕暮れの瀬戸内海に架かる来島海峡大橋と島々",title:"来島海峡大橋と瀬戸内の島々",credit:"PAKUTASO / よーごん",source:"https://www.pakutaso.com/en/20230122010content-203.html"},
  udon:{src:"https://download.pakutaso.com/shared/img/thumb/PAK56_turuttoudon_TP_V.jpg",alt:"竹ざるに盛られた艶のある讃岐うどんのイメージ",title:"うどんのある風景",credit:"PAKUTASO / susi-paku",source:"https://www.pakutaso.com/en/20130510135post-2734.html",note:"料理のイメージ写真です。特定の店舗や提供メニューを撮影したものではありません。"},
  onsen:{src:"https://download.pakutaso.com/shared/img/thumb/YAMA_DSC1754_TP_V.jpg",alt:"雪景色に囲まれた平湯温泉の露天風呂",title:"雪景色の露天風呂",credit:"PAKUTASO / 平湯温泉観光協会",source:"https://www.pakutaso.com/en/20170345083post-10752.html",note:"岐阜県・平湯温泉の写真です。四国の個別温泉施設を示す写真ではなく、温泉文化のイメージとして掲載しています。"},
@@ -14,7 +14,8 @@ export const photoAssets = {
  kochi:{src:"https://tosareihoku-kanko.com/images/photolibrary/otoyo/images2022040617002260.jpg",alt:"高知県嶺北地域・吉野川の風景",title:"吉野川と嶺北の自然",credit:"写真提供：土佐れいほく観光協議会",source:"https://tosareihoku-kanko.com/photo/otoyo/"},
  dogo:{src:"https://www.iyokannet.jp/photo/download/1189/1ed5d3ec602ef5d09d1c77be37911d10146b3ba8",alt:"愛媛県・道後温泉本館",title:"道後温泉本館",credit:"写真提供：愛媛県（いよ観ネット）",source:"https://www.iyokannet.jp/photo/1189"}
 } satisfies Record<string,EditorialPhoto>;
-export type PhotoAssetKey=keyof typeof photoAssets;
+export type PhotoAssetKey=keyof typeof photos;
+export const photoAssets: Record<PhotoAssetKey,EditorialPhoto> = photos;
 export function restaurantPhotoKey(restaurant:{venueType?:string;foodGroup?:string;category?:string;signatureDishes?:string[]}):PhotoAssetKey|null{
  if(restaurant.venueType==="cafe")return "cafe";
  const text=[restaurant.foodGroup,restaurant.category,...(restaurant.signatureDishes||[])].join(" ");
