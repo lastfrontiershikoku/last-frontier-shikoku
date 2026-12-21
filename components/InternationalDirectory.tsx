@@ -6,6 +6,7 @@ import {onsens} from "../data/onsen";
 import type {Locale} from "../data/messages";
 import {getMessages} from "../data/messages";
 import {getVenueCopy,getOnsenCopy,getPrefectureName} from "../data/international";
+import {FoodIllustration,OnsenIllustration} from "./EditorialIllustrations";
 
 export default function InternationalDirectory({kind,locale}:{kind:"food"|"onsen";locale:Locale}){
  const [prefecture,setPrefecture]=useState("all");
@@ -44,7 +45,7 @@ export default function InternationalDirectory({kind,locale}:{kind:"food"|"onsen
   {visibleFood.length?<div className="intl-card-grid">{visibleFood.map(item=>{
    const c=getVenueCopy(item,locale);
    return <Link className="intl-place-card" href={"/"+locale+"/food/"+item.slug} key={item.slug}>
-    <div className="intl-card-image"><span>{getPrefectureName(item.prefecture,locale)} · {item.area}</span><b>{item.venueType==="cafe"?t.food.cafes.toUpperCase():t.food.restaurants.toUpperCase()}</b></div>
+    <div className="intl-card-image"><FoodIllustration subject={[item.category,item.foodGroup,...item.signatureDishes].join(" ")} className="intl-card-art"/><span>{getPrefectureName(item.prefecture,locale)} · {item.area}</span><b>{item.venueType==="cafe"?t.food.cafes.toUpperCase():t.food.restaurants.toUpperCase()}</b></div>
     <div className="intl-card-copy"><span className="eyebrow">{c.category.toUpperCase()}</span><h2>{c.title}</h2><p className="intl-native-name">{item.name}</p><p>{c.summary}</p><div className="intl-chip-row">{c.signatures.slice(0,3).map((dish)=><span key={dish}>{dish}</span>)}</div><strong className="intl-card-link">{t.food.details} ↗</strong></div>
    </Link>;
   })}</div>:<p className="intl-empty">{t.common.noResults}</p>}
@@ -61,7 +62,7 @@ export default function InternationalDirectory({kind,locale}:{kind:"food"|"onsen
   {visibleOnsen.length?<div className="intl-card-grid">{visibleOnsen.map(item=>{
    const c=getOnsenCopy(item,locale);
    return <Link className="intl-place-card intl-onsen-card" href={"/"+locale+"/onsen/"+item.slug} key={item.slug}>
-    <div className="intl-card-image"><span>{getPrefectureName(item.prefecture,locale)} · {item.area}</span><b>ONSEN</b></div>
+    <div className="intl-card-image"><OnsenIllustration subject={[item.onsenType,item.area,item.name].join(" ")} className="intl-card-art"/><span>{getPrefectureName(item.prefecture,locale)} · {item.area}</span><b>ONSEN</b></div>
     <div className="intl-card-copy"><span className="eyebrow">{item.onsenType.toUpperCase()}</span><h2>{c.title}</h2><p className="intl-native-name">{item.name}</p><p>{c.summary}</p><div className="intl-chip-row">{item.tags.slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div><strong className="intl-card-link">{t.onsen.details} ↗</strong></div>
    </Link>;
   })}</div>:<p className="intl-empty">{t.common.noResults}</p>}

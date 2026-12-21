@@ -6,11 +6,12 @@ import type {Restaurant} from "../data/restaurants";
 import type {Onsen} from "../data/onsen";
 import FoodVisualProfile from "./FoodVisualProfile";
 import OnsenVisualProfile from "./OnsenVisualProfile";
+import {FoodIllustration,OnsenIllustration} from "./EditorialIllustrations";
 
 export function InternationalFoodDetail({restaurant,locale}:{restaurant:Restaurant;locale:Locale}){
  const t=getMessages(locale);const c=getVenueCopy(restaurant,locale);const isCafe=restaurant.venueType==="cafe";
  return <main className="intl-detail-page">
-  <section className="intl-detail-hero"><div className="section-wrap"><span>{getPrefectureName(restaurant.prefecture,locale)} / SHIKOKU FOOD DIRECTORY</span><h1>{c.title}</h1><p>{c.summary}</p><div className="intl-chip-row">{c.signatures.map(item=><span key={item}>{item}</span>)}</div></div></section>
+  <section className="intl-detail-hero"><FoodIllustration subject={[restaurant.category,restaurant.foodGroup,...restaurant.signatureDishes].join(" ")} className="editorial-hero-art"/><div className="section-wrap"><span>{getPrefectureName(restaurant.prefecture,locale)} / SHIKOKU FOOD DIRECTORY</span><h1>{c.title}</h1><p>{c.summary}</p><div className="intl-chip-row">{c.signatures.map(item=><span key={item}>{item}</span>)}</div></div></section>
   <div className="section-wrap intl-detail-body">
    <div className="intl-breadcrumb"><Link href={"/"+locale}>HOME</Link><span>/</span><Link href={"/"+locale+"/food"}>FOOD</Link><span>/</span>{getPrefectureName(restaurant.prefecture,locale)}</div>
    <section className="intl-detail-intro"><div><span className="section-label">01 — {t.detail.about}</span><h2>{restaurant.name}</h2><p>{c.summary}</p><p className="intl-native-note">The local name and original menu terms are retained for use when ordering.</p></div><aside><span>{isCafe?t.food.cafes.toUpperCase():t.food.restaurants.toUpperCase()}</span><strong>{c.category}</strong><small>{restaurant.area}</small></aside></section>
@@ -41,7 +42,7 @@ export function InternationalFoodDetail({restaurant,locale}:{restaurant:Restaura
 export function InternationalOnsenDetail({onsen,locale}:{onsen:Onsen;locale:Locale}){
  const t=getMessages(locale);const c=getOnsenCopy(onsen,locale);const entry=onsen.entryKind||"温泉施設";
  return <main className="intl-detail-page intl-onsen-detail">
-  <section className="intl-detail-hero"><div className="section-wrap"><span>{getPrefectureName(onsen.prefecture,locale)} / THE ONSEN ENCYCLOPEDIA</span><h1>{c.title}</h1><p>{c.subtitle}</p><div className="intl-chip-row"><span>{c.experience}</span><span>{onsen.area}</span></div></div></section>
+  <section className="intl-detail-hero intl-onsen-detail-hero"><OnsenIllustration subject={[onsen.onsenType,onsen.area,onsen.name].join(" ")} className="editorial-hero-art"/><div className="section-wrap"><span>{getPrefectureName(onsen.prefecture,locale)} / THE ONSEN ENCYCLOPEDIA</span><h1>{c.title}</h1><p>{c.subtitle}</p><div className="intl-chip-row"><span>{c.experience}</span><span>{onsen.area}</span></div></div></section>
   <div className="section-wrap intl-detail-body">
    <div className="intl-breadcrumb"><Link href={"/"+locale}>HOME</Link><span>/</span><Link href={"/"+locale+"/onsen"}>ONSEN</Link><span>/</span>{getPrefectureName(onsen.prefecture,locale)}</div>
    <section className="intl-detail-intro"><div><span className="section-label">01 — {t.detail.about}</span><h2>{onsen.name}</h2><p>{c.summary}</p><p className="intl-native-note">{c.experience}</p></div><aside><span>{entry.toUpperCase()}</span><strong>{c.profile}</strong><small>{onsen.onsenType}</small></aside></section>

@@ -5,6 +5,7 @@ import { restaurants } from "../../../data/restaurants";
 import RestaurantTools from "../../../components/RestaurantTools";
 import InstagramPosts from "../../../components/InstagramPosts";
 import UdonProfileSection from "../../../components/UdonProfile";
+import { FoodIllustration } from "../../../components/EditorialIllustrations";
 import FoodVisualProfile from "../../../components/FoodVisualProfile";
 
 type PageProps = { params: { slug: string } };
@@ -26,14 +27,15 @@ export default function RestaurantDetailPage({ params }: PageProps) {
   const isCafe = restaurant.venueType === "cafe";
   return (
     <main className="restaurant-article">
-      <section className={restaurant.image ? "restaurant-hero" : "restaurant-hero restaurant-hero-pending"} style={restaurant.image ? { backgroundImage: "linear-gradient(90deg,rgba(10,25,31,.78),rgba(10,25,31,.2)),url('" + restaurant.image + "')" } : undefined}>
+      <section className={restaurant.image ? "restaurant-hero" : "restaurant-hero restaurant-hero-illustrated"} style={restaurant.image ? { backgroundImage: "linear-gradient(90deg,rgba(10,25,31,.78),rgba(10,25,31,.2)),url('" + restaurant.image + "')" } : undefined}>
+        {!restaurant.image && <FoodIllustration subject={[restaurant.category,restaurant.foodGroup,...restaurant.signatureDishes].join(" ")} className="editorial-hero-art" />}
         <div className="restaurant-hero-content">
           <div className="section-label">{restaurant.prefecture} — SHIKOKU FOOD DIRECTORY</div>
           <span className="restaurant-hero-kicker">{isCafe ? "CAFE" : "RESTAURANT"} / {restaurant.foodGroup.toUpperCase()} / {restaurant.area.toUpperCase()}</span>
           <h1>{restaurant.name}</h1><p>{restaurant.description}</p>
           <a href="#restaurant-details" className="hero-link">EXPLORE THIS {isCafe ? "CAFE" : "RESTAURANT"} <span>↓</span></a>
         </div>
-        {!restaurant.image && <span className="photo-pending-label restaurant-hero-photo-pending">OFFICIAL PHOTO PENDING</span>}
+        {!restaurant.image && <span className="restaurant-hero-illustration-label">ORIGINAL FOOD ILLUSTRATION · NOT A STORE PHOTOGRAPH</span>}
         {restaurant.image && restaurant.imageCredit && <span className="restaurant-hero-photo-credit">{restaurant.imageCredit}</span>}
       </section>
       <div className="section-wrap restaurant-article-body" id="restaurant-details">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {onsens} from "../../../data/onsen";
 import OnsenVisualProfile from "../../../components/OnsenVisualProfile";
+import { OnsenIllustration } from "../../../components/EditorialIllustrations";
 
 type PageProps={params:{slug:string}};
 
@@ -16,9 +17,10 @@ export default function OnsenDetailPage({params}:PageProps){
  const onsen=onsens.find(item=>item.slug===params.slug);
  if(!onsen)notFound();
  return <main className="onsen-detail-page">
-  <section className={onsen.image?"onsen-detail-hero":"onsen-detail-hero onsen-detail-hero-pending"} style={onsen.image?{backgroundImage:"linear-gradient(90deg,rgba(10,25,31,.75),rgba(10,25,31,.18)),url('"+onsen.image+"')"}:undefined}>
+  <section className={onsen.image?"onsen-detail-hero":"onsen-detail-hero onsen-detail-hero-illustrated"} style={onsen.image?{backgroundImage:"linear-gradient(90deg,rgba(10,25,31,.75),rgba(10,25,31,.18)),url('"+onsen.image+"')"}:undefined}>
+   {!onsen.image&&<OnsenIllustration subject={[onsen.onsenType,onsen.area,onsen.name].join(" ")} className="editorial-hero-art"/>}
    <div className="section-wrap onsen-detail-hero-content"><span>{onsen.prefecture} / THE ONSEN ENCYCLOPEDIA</span><h1>{onsen.name}</h1><p>{onsen.subtitle}</p><a href="#onsen-info" className="hero-link">DISCOVER THIS ONSEN <b>↓</b></a></div>
-   {!onsen.image&&<span className="photo-pending-label onsen-photo-pending-label">OFFICIAL PHOTO PENDING</span>}
+   {!onsen.image&&<span className="onsen-detail-illustration-label">ORIGINAL ONSEN ILLUSTRATION · NOT A FACILITY PHOTOGRAPH</span>}
    {onsen.image&&<span className="onsen-detail-photo-credit">{onsen.imageCredit}</span>}
   </section>
   <div className="section-wrap onsen-detail-body" id="onsen-info">
