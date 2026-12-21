@@ -5,6 +5,7 @@ import SiteHeader from "../components/SiteHeader";
 import { SITE_NAME, SITE_URL } from "../lib/site";
 
 const siteDescription = "Discover the four prefectures of Shikoku, Japan. Explore local food, restaurants, cafes, onsen, nature, culture and 95 municipalities across Tokushima, Kagawa, Ehime and Kochi.";
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "Shikoku travel", "Shikoku tourism", "Shikoku food", "Shikoku onsen",
     "Tokushima", "Kagawa", "Ehime", "Kochi"
   ],
+  verification: googleVerification ? { google: googleVerification } : undefined,
   referrer: "origin-when-cross-origin",
   formatDetection: { telephone: false, address: false, email: false },
   robots: {
