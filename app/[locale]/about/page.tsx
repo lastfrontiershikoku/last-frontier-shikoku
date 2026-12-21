@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import LegalPage, { getLegalMetadata } from "../../../components/LegalPages";
-import { isLocale } from "../../../data/messages";
-import type { Locale } from "../../../data/messages";
-export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
-  return isLocale(params.locale) ? getLegalMetadata("about", params.locale as Locale) : {};
-}
-export default function InternationalAboutPage({ params }: { params: { locale: string } }) {
-  if (!isLocale(params.locale)) notFound();
-  return <LegalPage kind="about" locale={params.locale as Locale} />;
-}
+import type {Metadata} from "next";
+import {notFound} from "next/navigation";
+import LegalPage,{getLegalMetadata} from "../../../components/LegalPages";
+import {isLocale} from "../../../data/messages";
+import type {Locale} from "../../../data/messages";
+type Props={params:Promise<{locale:string}>};
+export async function generateMetadata({params}:Props):Promise<Metadata>{const {locale}=await params;return isLocale(locale)?getLegalMetadata("about",locale as Locale):{};}
+export default async function InternationalAboutPage({params}:Props){const {locale}=await params;if(!isLocale(locale))notFound();return <LegalPage kind="about" locale={locale as Locale}/>;}

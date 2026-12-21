@@ -4,17 +4,20 @@ import {notFound} from "next/navigation";
 import {onsens} from "../../../data/onsen";
 import OnsenVisualProfile from "../../../components/OnsenVisualProfile";
 import { OnsenIllustration } from "../../../components/EditorialIllustrations";
+import { ReviewSection } from "../../../components/ReviewWidgets";
 
-type PageProps={params:{slug:string}};
+type PageProps={params:Promise<{slug:string}>};
 
 export function generateStaticParams(){return onsens.map(item=>({slug:item.slug}));}
-export function generateMetadata({params}:PageProps):Metadata{
- const onsen=onsens.find(item=>item.slug===params.slug);
+export async function generateMetadata({params}:PageProps):Promise<Metadata>{
+ const {slug}=await params;
+ const onsen=onsens.find(item=>item.slug===slug);
  if(!onsen)return {title:"Onsen not found | THE LAST FRONTIER SHIKOKU"};
  return {title:onsen.name+" | The Onsen Encyclopedia — THE LAST FRONTIER SHIKOKU",description:onsen.description,openGraph:{title:onsen.name+" | THE LAST FRONTIER SHIKOKU",description:onsen.description}};
 }
-export default function OnsenDetailPage({params}:PageProps){
- const onsen=onsens.find(item=>item.slug===params.slug);
+export default async function OnsenDetailPage({params}:PageProps){
+ const {slug}=await params;
+ const onsen=onsens.find(item=>item.slug===slug);
  if(!onsen)notFound();
  return <main className="onsen-detail-page">
   <section className={onsen.image?"onsen-detail-hero":"onsen-detail-hero onsen-detail-hero-illustrated"} style={onsen.image?{backgroundImage:"linear-gradient(90deg,rgba(10,25,31,.75),rgba(10,25,31,.18)),url('"+onsen.image+"')"}:undefined}>
@@ -55,6 +58,7 @@ export default function OnsenDetailPage({params}:PageProps){
     <div><div className="section-label">04 — OFFICIAL SOURCES</div><h2>Confirm before <em>you go.</em></h2><p>温泉データは施設・自治体・観光協会の公式案内をもとにしています。泉質・浴用設備・日帰り利用条件は施設ごとに異なるため、最新の案内をご確認ください。</p><div className="restaurant-social-links"><a href={onsen.officialUrl} target="_blank" rel="noreferrer">OFFICIAL WEBSITE ↗</a>{onsen.officialInfoUrl&&onsen.officialInfoUrl!==onsen.officialUrl&&<a href={onsen.officialInfoUrl} target="_blank" rel="noreferrer">TOURISM INFORMATION ↗</a>}</div></div>
     <aside className="source-panel"><span className="section-label">EDITORIAL NOTE</span><p>掲載している泉質名は、公式情報に記載された表記を引用・要約しています。効能を保証するものではありません。体調や入浴上の注意については、各施設の掲示に従ってください。</p><p>最終情報確認日：{onsen.lastVerified}</p></aside>
    </section>
+   <ReviewSection spotType="onsen" spotSlug={onsen.slug} spotName={onsen.name} area={onsen.prefecture+"県・"+onsen.area}/>
    <div className="onsen-back"><Link href="/onsen" className="outline-link">BACK TO ONSEN ENCYCLOPEDIA <span>↗</span></Link></div>
   </div>
  </main>;

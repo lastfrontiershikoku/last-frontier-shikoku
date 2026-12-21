@@ -5,6 +5,7 @@ import InstagramPosts from "../../../components/InstagramPosts";
 import UdonProfileSection from "../../../components/UdonProfile";
 import FoodVisualProfile from "../../../components/FoodVisualProfile";
 import { restaurants } from "../../../data/restaurants";
+import { ReviewSection } from "../../../components/ReviewWidgets";
 
 const restaurant = restaurants.find((item) => item.slug === "yamadaya")!;
 
@@ -119,6 +120,7 @@ export default function YamadayaArticle() {
             <p><a href={restaurant.officialUrl} target="_blank" rel="noreferrer">公式店舗案内 ↗</a>　<a href={restaurant.menuUrl} target="_blank" rel="noreferrer">公式お品書き ↗</a></p>
           </aside>
         </section>
+        <ReviewSection spotType="restaurant" spotSlug={restaurant.slug} spotName={restaurant.name} area={restaurant.prefecture+"県・"+restaurant.area}/>
         <div className="restaurant-back-link"><Link href="/food" className="outline-link">BACK TO FOOD DIRECTORY <span>↗</span></Link></div>
       </div>
     </main>

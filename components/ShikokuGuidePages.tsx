@@ -14,6 +14,7 @@ const copy = {
     allPrefectures: "四県すべて",
     results: "札所",
     map: "地図",
+    reviewLink: "口コミを見る・投稿する",
     templeNote: "札所の正式な参拝時間、納経受付、駐車場、行事予定は寺院ごとに異なります。出発前に各寺院・霊場会の最新案内をご確認ください。第66番雲辺寺は「涅槃の道場」に含まれますが、所在地は徳島県三好市です。",
     triennaleKicker: "CONTEMPORARY ART / SETO INLAND SEA",
     triennaleTitle: "瀬戸内国際芸術祭",
@@ -58,6 +59,7 @@ const copy = {
     allPrefectures: "All four prefectures",
     results: "temples",
     map: "Map",
+    reviewLink: "Read & write reviews",
     templeNote: "Opening hours, stamp-office hours, parking and special events vary by temple. Check each temple or the pilgrimage association before travelling. Temple 66, Unpenji, belongs to the Kagawa pilgrimage stage but is physically located in Miyoshi, Tokushima.",
     triennaleKicker: "CONTEMPORARY ART / SETO INLAND SEA",
     triennaleTitle: "Setouchi Triennale",
@@ -102,6 +104,7 @@ const copy = {
     allPrefectures: "시코쿠 4개 현 전체",
     results: "개 사찰",
     map: "지도",
+    reviewLink: "후기 보기·작성",
     templeNote: "참배 시간, 납경 접수, 주차장, 행사 일정은 사찰마다 다릅니다. 방문 전 각 사찰 및 순례 협회의 최신 안내를 확인하세요. 66번 운펜지는 가가와 순례 구간에 속하지만 실제 소재지는 도쿠시마현 미요시시입니다.",
     triennaleKicker: "CONTEMPORARY ART / SETO INLAND SEA",
     triennaleTitle: "세토우치 국제예술제",
@@ -389,9 +392,6 @@ const islandRows:[string,string,string,IslandScope,string?][] = [
 ["愛媛","上島町","赤穂根島","公的離島紹介","上島諸島"],
 ["愛媛","今治市","鵜島","公的離島紹介","越智諸島"],
 ["愛媛","今治市","津島","公的離島紹介","越智諸島"],
-["愛媛","今治市","大三島","主な地理上の島","しまなみ海道・国土地理院の主な島"],
-["愛媛","今治市","大島","主な地理上の島","しまなみ海道・国土地理院の主な島"],
-["愛媛","今治市","伯方島","主な地理上の島","しまなみ海道・国土地理院の主な島"],
 ["愛媛","今治市","大下島","公的離島紹介","関前諸島"],
 ["愛媛","今治市","小大下島","公的離島紹介","関前諸島"],
 ["愛媛","今治市","来島","公的離島紹介","来島群島"],
@@ -421,6 +421,7 @@ const islandRows:[string,string,string,IslandScope,string?][] = [
 ];
 
 function mapsUrl(query:string){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(query);}
+function reviewHref(type:string,slug:string,name:string,area:string,locale:Locale){const prefix=locale==="ja"?"":"/"+locale;return prefix+"/reviews?type="+encodeURIComponent(type)+"&slug="+encodeURIComponent(slug)+"&name="+encodeURIComponent(name)+"&area="+encodeURIComponent(area);}
 const prefectures = ["徳島","香川","愛媛","高知"];
 const prefectureLabel = (value:string, locale:Locale) => {
  const names:Record<string,{en:string;ko:string}> = {
@@ -467,6 +468,7 @@ export function Shikoku88Guide({locale="ja"}:GuideProps){
       <div className="temple-number">{String(item.n).padStart(2,"0")}</div>
       <div className="temple-card-copy"><span>{prefectureLabel(item.prefecture,locale)} · {item.city}</span><h3>{item.name}</h3><small>{item.dojo}</small></div>
       <a href={mapsUrl(item.name+" "+item.city+" "+item.prefecture+"県")} target="_blank" rel="noreferrer" aria-label={item.name+" "+t.map}>{t.map} ↗</a>
+      <a className="guide-review-link" href={reviewHref("temple","temple-"+String(item.n).padStart(2,"0"),item.name,item.prefecture+"県・"+item.city,locale)}>{t.reviewLink} ↗</a>
      </article>)}
     </div>
     {filtered.length===0&&<p className="special-empty">該当する札所がありません。検索語を変えてください。</p>}
@@ -516,6 +518,7 @@ export function SetouchiTriennaleGuide({locale="ja"}:GuideProps){
       <div className="art-area-tag">{area.season==="全会期"?t.fullSeason:area.season==="春会期"?t.spring:area.season==="夏会期"?t.summer:t.autumn}</div>
       <h3>{area.name}</h3><span>{area.place}</span><p>{area.note}</p>
       <a href={mapsUrl(area.name+" "+area.place)} target="_blank" rel="noreferrer">{t.map} ↗</a>
+      <a className="guide-review-link" href={reviewHref("artfest","area-"+String(artAreas.indexOf(area)+1).padStart(2,"0"),area.name,area.place,locale)}>{t.reviewLink} ↗</a>
      </article>)}
     </div>
    </section>
@@ -567,6 +570,7 @@ export function ShikokuIslandGuide({locale="ja"}:GuideProps){
       <h3>{item[2]}</h3><p>{item[1]}</p>
       {item[4]&&<span className="island-group">{item[4]}</span>}
       <a href={mapsUrl(item[2]+" "+item[1]+" "+item[0]+"県")} target="_blank" rel="noreferrer">{t.islandMap} ↗</a>
+      <a className="guide-review-link" href={reviewHref("island","island-"+String(index+1).padStart(3,"0"),item[2],item[0]+"県・"+item[1],locale)}>{t.reviewLink} ↗</a>
      </article>)}
     </div>
     {filtered.length===0&&<p className="special-empty">該当する島がありません。条件を変えて検索してください。</p>}
