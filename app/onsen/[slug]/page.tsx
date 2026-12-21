@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {onsens} from "../../../data/onsen";
+import OnsenVisualProfile from "../../../components/OnsenVisualProfile";
 
 type PageProps={params:{slug:string}};
 
@@ -28,6 +29,7 @@ export default function OnsenDetailPage({params}:PageProps){
     <article><div className="section-label">01 — THE CHARACTER OF THE WATER</div><h2>{onsen.name},<br/><em>in its own element.</em></h2><p>{onsen.description}</p><div className="onsen-highlights">{onsen.highlights.map(item=><span key={item}>{item}</span>)}</div></article>
     <aside className="onsen-spring-panel"><span className="section-label">SPRING PROFILE</span><h3>泉質</h3><p>{onsen.springQuality}</p><h3>入浴スタイル</h3><p>{onsen.bathingStyle}</p></aside>
    </div>
+   <OnsenVisualProfile onsen={onsen} />
    {onsen.facilities&&onsen.facilities.length>0&&<section className="onsen-section">
     <div className="section-label">02 — THE PUBLIC BATHHOUSES</div><div className="section-heading"><h2>Three ways to <em>bathe.</em></h2><p>DOUGO PUBLIC BATHS</p></div>
     <div className="onsen-facility-grid">{onsen.facilities.map(f=><article className="onsen-facility-card" key={f.name}><span className="eyebrow">PUBLIC BATH / DOGO</span><h3>{f.name}</h3><p>{f.hours}</p><strong>{f.fee}</strong>{f.notes&&<small>{f.notes}</small>}</article>)}</div>

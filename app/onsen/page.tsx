@@ -44,6 +44,7 @@ export default function OnsenPage(){
    <div className="section-wrap">
     <div className="section-heading"><div><div className="section-label">03 — THE ONSEN DIRECTORY</div><h2>Explore <em>Shikoku's waters.</em></h2></div><p>{onsens.length} destinations and bathing places.<br/>From remote valleys to city retreats.</p></div>
     <OnsenDirectory/>
+    <div className="onsen-theme-promo"><span className="section-label">THE ONSEN FIELD NOTES</span><h2>Follow the waters,<br/><em>not just the map.</em></h2><p>山と渓谷の温泉、歴史ある湯の町、太平洋を望む海辺の湯。テーマ別の温泉特集もご覧ください。</p><Link href="/themes" className="outline-link">EXPLORE ONSEN FEATURES ↗</Link></div>
    </div>
   </section>
 

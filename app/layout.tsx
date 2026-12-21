@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import SiteFooter from "../components/SiteFooter";
 import "./globals.css";
 import SiteHeader from "../components/SiteHeader";
 
@@ -14,15 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteHeader />
         {children}
-        <footer className="footer">
-          <div className="footer-brand">THE LAST FRONTIER <span>SHIKOKU</span></div>
-          <p>THE JAPAN YOU HAVEN’T DISCOVERED.</p>
-          <div className="footer-bottom">
-            <span>© 2026 THE LAST FRONTIER SHIKOKU</span>
-            <span>AN INDEPENDENT TRAVEL & CULTURE JOURNAL</span>
-            <Link href="/photo-credits">PHOTO CREDITS & USAGE NOTES ↗</Link>
-          </div>
-        </footer>
+        <SiteFooter />
       </body>
     </html>
   );
