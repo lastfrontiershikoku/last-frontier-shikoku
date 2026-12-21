@@ -86,7 +86,63 @@ export const photoCredits = [
     source: "https://kochi-tabi.jp/corp/photo_library.html?id=26",
     terms: "写真の使用ごとに事前申請・許可が必要です。申請が完了し、ダウンロードURLが提供されるまで掲載していません。許可後も、指定クレジットの表示と成果品の提出が必要です。",
     status: "申請・許諾待ち"
-  }
+  },
+  {
+    place: "来島海峡大橋・瀬戸内海 / 愛媛",
+    photo: "Kurushima Kaikyō Bridge at Twilight",
+    credit: "PAKUTASO / よーごん",
+    source: "https://www.pakutaso.com/en/20230122010content-203.html",
+    terms: "PAKUTASOの写真素材です。個人・商用利用が可能で、通常利用ではクレジット表記は必須ではありません。素材の再販売・写真素材としての再配布は禁止されています。",
+    status: "無料・商用利用可（規約順守）"
+  },
+  {
+    place: "讃岐うどんのイメージ / FOOD",
+    photo: "Zaru Udon on Bamboo Tray",
+    credit: "PAKUTASO / susi-paku",
+    source: "https://www.pakutaso.com/en/20130510135post-2734.html",
+    terms: "PAKUTASOの無料写真素材です。うどん料理のイメージとして使用し、特定の店舗や提供料理の写真とは表示しません。商用利用可能ですが、素材そのものの販売・再配布は禁止されています。",
+    status: "無料・商用利用可（イメージ写真）"
+  },
+  {
+    place: "平湯温泉の露天風呂 / ONSEN IMAGE",
+    photo: "Snowy Outdoor Hot Spring at Hirayuu Onsen",
+    credit: "PAKUTASO / 平湯温泉観光協会",
+    source: "https://www.pakutaso.com/en/20170345083post-10752.html",
+    terms: "岐阜県・平湯温泉の写真です。四国の施設写真とは区別し、温泉文化を伝える参考イメージとして使用します。PAKUTASOの利用規約に従い、素材自体の販売・再配布は行いません。",
+    status: "無料・商用利用可（他県の参考イメージ）"
+  },
+  {
+    place: "カフェスイーツのイメージ / CAFÉ",
+    photo: "Coffee Jelly with Red Berries on Glass Dish",
+    credit: "PAKUTASO / 平湯温泉観光協会",
+    source: "https://www.pakutaso.com/en/20170308089post-10817.html",
+    terms: "カフェ時間を表現するイメージ写真です。四国の特定カフェや提供メニューを撮影したものではありません。PAKUTASOの利用規約に従い、素材自体の販売・再配布は行いません。",
+    status: "無料・商用利用可（イメージ写真）"
+  },
+  {
+    place: "海鮮丼のイメージ / LOCAL FOOD",
+    photo: "Kaisen-don Seafood Rice Bowl",
+    credit: "PAKUTASO / susi-paku",
+    source: "https://www.pakutaso.com/en/20230454109post-46511.html",
+    terms: "海鮮料理の参考イメージ写真です。四国の郷土料理や特定店舗の提供料理を撮影したものではありません。PAKUTASOの利用規約に従い、素材自体の販売・再配布は行いません。",
+    status: "無料・商用利用可（イメージ写真）"
+  },
+  {
+    place: "カレーライスのイメージ / FOOD",
+    photo: "Curry Rice with Fukujinzuke on White Plate",
+    credit: "PAKUTASO / Makinami-san",
+    source: "https://www.pakutaso.com/en/20251010299post-55605.html",
+    terms: "カレー料理の参考イメージ写真です。特定の店舗や四国の郷土料理を撮影したものではありません。PAKUTASOの利用規約に従い、素材自体の販売・再配布は行いません。",
+    status: "無料・商用利用可（イメージ写真）"
+  },
+  {
+    place: "四国カルスト・天狗高原 / 愛媛・高知",
+    photo: "Sikokukarusuto 20250724 26",
+    credit: "Araiyasushige / Wikimedia Commons",
+    source: "https://commons.wikimedia.org/wiki/File:Sikokukarusuto_20250724_26.jpg",
+    terms: "撮影者がCC0 1.0 Universal Public Domain Dedicationで公開した写真です。著作権者による権利放棄に基づき、商用利用・改変を含め許諾不要で利用できます。",
+    status: "CC0 1.0 / パブリックドメイン提供"
+  },
   {
     place: "和定食のイメージ / JAPANESE FOOD",
     photo: "Japanese Set Meal with Grilled Fish and Rice",
